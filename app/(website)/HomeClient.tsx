@@ -15,11 +15,15 @@ import { Project } from '@/data/projects'
 import { About } from '@/components/sections/About'
 import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
 import { SystemArchitecture } from '@/components/live/SystemArchitecture'
-import { ZSMonogram, ZSPreloader } from '@/components/background/ZSMonogram'
+import { ZSPreloader } from '@/components/background/ZSMonogram'
 import { BookingRaceDemo } from '@/components/live/BookingRaceDemo'
 import dynamic from 'next/dynamic'
 
 const ScrollThread = dynamic(() => import('@/components/three/ScrollThread'), { ssr: false })
+const BrandLogo3D = dynamic(() => import('@/components/three/BrandLogo3D'), {
+    ssr: false,
+    loading: () => <span className="text-base font-black italic bg-gradient-to-br from-violet-400 to-cyan-400 bg-clip-text text-transparent">Z</span>,
+})
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -106,7 +110,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                 <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pointer-events-auto">
                         <Link href="/" className="group flex items-center gap-2">
-                            <ZSMonogram size={30} />
+                            <BrandLogo3D className="h-9 w-9 shrink-0" />
                             <span className="text-lg sm:text-xl font-black tracking-tighter text-white">ZHOVON</span>
                         </Link>
                     </motion.div>
