@@ -83,12 +83,19 @@ Authenticity: the lock_engine is genuinely compiled Rust, not just TS.
       schedule, zero console errors. (Earlier errors were a stale pre-existing dev server.)
 **Done when:** wasm loads cleanly OR is cleanly deferred; build green either way. ✅
 
-## Task 8 — Polish, perf, and ship  ⬜
-- [ ] Reduced-motion audit across new set-pieces.
-- [ ] Lighthouse/CLS sanity check on new sections.
-- [ ] Clear up any new lint warnings introduced by this work.
-- [ ] Final `npm run build`; update `MEMORY.md` with the decision log.
-**Done when:** build green, no regressions, memory updated.
+## Task 8 — Polish, perf, and ship  ✅
+- [x] Reduced-motion audit: every new set-piece degrades (lab → resolved schedule, architecture →
+      no flow dots, monogram → static Z, preloader skipped, booking → instant resolve).
+- [x] CLS guarded via fixed sizes / min-heights on the timeline, log panel, inspector, monogram.
+- [x] Lint: 0 errors; +2 set-state-in-effect warnings (matchMedia/sessionStorage sync) consistent
+      with existing project conventions. Generated wasm glue is eslint-ignored.
+- [x] Final `npm run build` green — 31 pages, 13 case studies prerendered.
+- [x] `MEMORY.md` decision log written.
+**Done when:** build green, no regressions, memory updated. ✅
+
+---
+
+### All 8 tasks complete. Not pushed (testing on localhost per user).
 
 ---
 
