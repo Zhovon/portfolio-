@@ -3,14 +3,8 @@
 import { motion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
-
-// Live 3D wireframe head — client-only WebGL.
-const AvatarHead3D = dynamic(() => import('@/components/three/AvatarHead3D'), {
-    ssr: false,
-    loading: () => <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_65%)]" />,
-})
+import { InteractiveFaceCard } from '@/components/live/InteractiveFaceCard'
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -134,23 +128,8 @@ export function Hero() {
                         {/* Rotating gradient border */}
                         <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* Live 3D wireframe compute avatar */}
-                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#04060a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.2)]">
-                            <div className="aspect-[3/4] relative">
-                                <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,12,22,0.6),rgba(2,3,6,0.9))]" />
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.18),transparent_60%)]" />
-                                <AvatarHead3D className="absolute inset-0" />
-
-                                {/* Readability + brand tag */}
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
-                                    <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
-                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems</p>
-                                        <p className="text-white font-black text-xs sm:text-sm tracking-tight">Engineer-grade infrastructure</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {/* Interactive holographic face card — tilts to cursor */}
+                        <InteractiveFaceCard />
 
                         {/* ── Floating badges (hidden on mobile, shown sm+) ── */}
 
