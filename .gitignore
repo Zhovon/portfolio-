@@ -52,3 +52,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# rust / wasm build output (compiled artifacts are copied into lib/wasm + committed)
+packages/wasm-core/target
+packages/wasm-core/pkg

@@ -3,8 +3,14 @@
 import { motion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
-import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
+
+// Interactive 3D point-cloud hologram of the portrait — client-only WebGL.
+const FaceHologram = dynamic(() => import('@/components/three/FaceHologram'), {
+    ssr: false,
+    loading: () => <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_65%)]" />,
+})
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -19,9 +25,9 @@ export function Hero() {
 
             {/* ── Background glows ── */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-emerald-500/8 rounded-full blur-[120px]" />
+                <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-violet-500/8 rounded-full blur-[120px]" />
                 <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cyan-500/6 rounded-full blur-[100px]" />
-                <div className="absolute top-0 right-0 w-[400px] h-[800px] bg-teal-400/5 blur-[80px]" />
+                <div className="absolute top-0 right-0 w-[400px] h-[800px] bg-blue-400/5 blur-[80px]" />
             </div>
 
             <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-16 py-24 lg:py-0">
@@ -37,9 +43,9 @@ export function Hero() {
                             transition={{ delay: 0.2, duration: 0.8 }}
                             className="inline-flex items-center mb-5 sm:mb-6 mx-auto lg:mx-0"
                         >
-                            <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2">
-                                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-emerald-400">Available for Projects</span>
+                            <div className="flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 rounded-full px-4 py-2">
+                                <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse shadow-[0_0_8px_rgba(124,58,237,0.8)]" />
+                                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-violet-400">Available for Projects</span>
                             </div>
                         </motion.div>
 
@@ -51,8 +57,12 @@ export function Hero() {
                         >
                             <h1 className="font-black tracking-tighter text-white leading-[0.85] mb-4 sm:mb-5 lg:mb-6">
                                 <span className="block text-[17vw] sm:text-[13vw] lg:text-[8vw] xl:text-[7rem]">FUTURE</span>
-                                <span className="block text-[17vw] sm:text-[13vw] lg:text-[8vw] xl:text-[7rem] bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent italic">BUILT.</span>
+                                <span className="block text-[17vw] sm:text-[13vw] lg:text-[8vw] xl:text-[7rem] bg-gradient-to-r from-violet-400 via-blue-300 to-cyan-400 bg-clip-text text-transparent italic">BUILT.</span>
                             </h1>
+                            <p className="flex items-center gap-2 justify-center lg:justify-start text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-violet-400/80">
+                                <span className="h-1.5 w-1.5 rounded-full bg-violet-500 shadow-[0_0_10px_rgba(124,58,237,0.8)]" />
+                                First-party systems · memory-safe boundaries · HTTP/3
+                            </p>
                         </motion.div>
 
                         {/* Name + title */}
@@ -76,8 +86,8 @@ export function Hero() {
                             className="flex flex-wrap gap-2 sm:gap-3 mb-8 sm:mb-10 lg:mb-12 justify-center lg:justify-start"
                         >
                             {[
-                                { icon: Code2, label: '50+ Projects', color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
-                                { icon: Zap, label: '5+ Years Exp.', color: 'text-teal-400', bg: 'bg-teal-500/10 border-teal-500/20' },
+                                { icon: Code2, label: '50+ Projects', color: 'text-violet-400', bg: 'bg-violet-500/10 border-violet-500/20' },
+                                { icon: Zap, label: '5+ Years Exp.', color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20' },
                                 { icon: Globe, label: 'Global Clients', color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/20' },
                             ].map(({ icon: Icon, label, color, bg }) => (
                                 <div key={label} className={`flex items-center gap-2 border rounded-full px-3 sm:px-4 py-1.5 sm:py-2 ${bg}`}>
@@ -96,7 +106,7 @@ export function Hero() {
                         >
                             <Link
                                 href="/contact"
-                                className="group flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-emerald-400 transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                                className="group flex items-center justify-center gap-3 px-6 sm:px-7 py-3.5 sm:py-4 bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-violet-400 transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
                             >
                                 Initiate Project
                                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -119,29 +129,20 @@ export function Hero() {
                         className="flex-shrink-0 order-1 lg:order-2 relative w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[400px] xl:max-w-[440px] mx-auto lg:mx-0"
                     >
                         {/* Ambient glow */}
-                        <div className="absolute inset-[-20px] rounded-[3rem] bg-gradient-to-br from-emerald-500/20 via-teal-400/10 to-cyan-500/20 blur-2xl" />
+                        <div className="absolute inset-[-20px] rounded-[3rem] bg-gradient-to-br from-violet-500/20 via-blue-400/10 to-cyan-500/20 blur-2xl" />
 
                         {/* Rotating gradient border */}
-                        <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-emerald-500 via-teal-400 to-cyan-500 opacity-60 animate-spin-slow" />
+                        <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* Photo card */}
-                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#0a0a0b] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(16,185,129,0.12)]">
+                        {/* Interactive 3D point-cloud hologram of the portrait */}
+                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#03040a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.22)]">
                             <div className="aspect-[3/4] relative">
-                                <Image
-                                    src="/images/rashed-avatar.png"
-                                    alt="Shahadat Hossain — SaaS Architect"
-                                    fill
-                                    className="object-cover object-top"
-                                    priority
-                                    sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 440px"
-                                />
-                                {/* Bottom gradient */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-                                {/* Name tag */}
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(37,99,235,0.16),transparent_62%)]" />
+                                <FaceHologram className="absolute inset-0" />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
                                     <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
-                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-emerald-400 mb-0.5">SaaS Architect</p>
+                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems · live scan</p>
                                         <p className="text-white font-black text-xs sm:text-sm tracking-tight">Shahadat Hossain</p>
                                     </div>
                                 </div>
@@ -157,8 +158,8 @@ export function Hero() {
                             className="hidden sm:block absolute -left-12 top-10 lg:-left-14"
                         >
                             <div className="glass-panel rounded-2xl px-3 py-2.5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center gap-2">
-                                <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
-                                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                <div className="w-6 h-6 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center flex-shrink-0">
+                                    <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
                                 </div>
                                 <div>
                                     <p className="text-[8px] font-black uppercase tracking-widest text-gray-500 leading-none mb-0.5">GitHub</p>
@@ -176,7 +177,7 @@ export function Hero() {
                             <div className="glass-panel rounded-2xl px-3 py-2.5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] text-center">
                                 <p className="text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Exp.</p>
                                 <p className="text-xl font-black text-white leading-none">5+</p>
-                                <p className="text-[8px] text-emerald-400 font-bold uppercase tracking-wider">Yrs</p>
+                                <p className="text-[8px] text-violet-400 font-bold uppercase tracking-wider">Yrs</p>
                             </div>
                         </motion.div>
 
@@ -190,7 +191,7 @@ export function Hero() {
                                 <p className="text-[8px] font-black uppercase tracking-widest text-gray-500 mb-1.5">Stack</p>
                                 <div className="flex gap-1">
                                     {['TS', 'RX', 'NX'].map((s) => (
-                                        <span key={s} className="text-[8px] font-black px-1.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                                        <span key={s} className="text-[8px] font-black px-1.5 py-1 rounded-md bg-violet-500/10 border border-violet-500/20 text-violet-400">
                                             {s}
                                         </span>
                                     ))}
@@ -207,12 +208,12 @@ export function Hero() {
                             <div className="glass-panel rounded-2xl px-3 py-2.5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] text-center">
                                 <p className="text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Projects</p>
                                 <p className="text-xl font-black text-white leading-none">50+</p>
-                                <p className="text-[8px] text-teal-400 font-bold uppercase tracking-wider">Done</p>
+                                <p className="text-[8px] text-blue-400 font-bold uppercase tracking-wider">Done</p>
                             </div>
                         </motion.div>
 
                         {/* Corner dots */}
-                        <div className="absolute -top-3 -right-3 w-5 h-5 rounded-full bg-emerald-500 blur-sm opacity-60" />
+                        <div className="absolute -top-3 -right-3 w-5 h-5 rounded-full bg-violet-500 blur-sm opacity-60" />
                         <div className="absolute -bottom-3 -left-3 w-4 h-4 rounded-full bg-cyan-400 blur-sm opacity-50" />
                     </motion.div>
 

@@ -40,13 +40,13 @@ export const metadata: Metadata = {
         description:
             'Shahadat Hossain (Zhovon) - Senior SaaS architect specializing in Next.js, React, TypeScript, and Payload CMS.',
         siteName: 'Zhovon',
-        images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Zhovon — Lead SaaS Architect' }],
+        images: [{ url: '/api/og', width: 1200, height: 630, alt: 'Zhovon — Lead SaaS Architect' }],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'ZHOVON | Lead SaaS Architect & Full-Stack Engineer',
         description: 'Senior SaaS architect — Next.js, React, TypeScript, Payload CMS.',
-        images: ['/og-image.jpg'],
+        images: ['/api/og'],
     },
 }
 

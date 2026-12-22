@@ -13,6 +13,17 @@ import { Terminal } from '@/components/sections/Terminal'
 import { Project } from '@/data/projects'
 
 import { About } from '@/components/sections/About'
+import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
+import { SystemArchitecture } from '@/components/live/SystemArchitecture'
+import { ZSPreloader } from '@/components/background/ZSMonogram'
+import { BookingRaceDemo } from '@/components/live/BookingRaceDemo'
+import dynamic from 'next/dynamic'
+
+const ScrollThread = dynamic(() => import('@/components/three/ScrollThread'), { ssr: false })
+const BrandLogo3D = dynamic(() => import('@/components/three/BrandLogo3D'), {
+    ssr: false,
+    loading: () => <span className="text-base font-black italic bg-gradient-to-br from-violet-400 to-cyan-400 bg-clip-text text-transparent">Z</span>,
+})
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -93,18 +104,23 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
 
     return (
         <main className="relative w-full">
+            <ZSPreloader />
+            <ScrollThread />
             <nav className="fixed top-0 left-0 right-0 z-[100] p-4 sm:p-6 lg:p-10 pointer-events-none">
                 <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pointer-events-auto">
-                        <Link href="/" className="mix-blend-difference text-lg sm:text-xl font-black tracking-tighter text-white">ZHOVON</Link>
+                        <Link href="/" className="group flex items-center gap-2">
+                            <BrandLogo3D className="h-9 w-9 shrink-0" />
+                            <span className="text-lg sm:text-xl font-black tracking-tighter text-white">ZHOVON</span>
+                        </Link>
                     </motion.div>
                     <div className="flex items-center gap-2 sm:gap-4 pointer-events-auto ml-auto sm:ml-0">
-                        <Link href="/portfolio" className="glass-panel px-3 sm:px-6 py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-widest text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10 hover:border-emerald-500/70 transition-all flex items-center gap-2">
+                        <Link href="/portfolio" className="glass-panel px-3 sm:px-6 py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-widest text-violet-400 border-violet-500/30 hover:bg-violet-500/10 hover:border-violet-500/70 transition-all flex items-center gap-2">
                             <Layers className="w-3 h-3" />
                             <span className="hidden sm:inline">Portfolio</span>
                         </Link>
                         <Link href="/contact" className="glass-panel px-3 sm:px-6 py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-widest text-white hover:bg-white/10 transition-colors flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
                             <span className="hidden sm:inline">Contact Protocol</span>
                         </Link>
                     </div>
@@ -131,16 +147,16 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                         transition={{ duration: 1, ease: "circOut" }}
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 sm:mb-10 tracking-tighter"
                     >
-                        MOVING AT THE VELOCITY OF <span className="text-emerald-500">INNOVATION.</span>
+                        I DON&apos;T WRAP SCRIPTS. I ENGINEER <span className="text-violet-500">SYSTEMS.</span>
                     </motion.h2>
                     <p className="text-gray-400 text-base sm:text-xl font-medium leading-relaxed">
-                        I don"t just build websites. I engineer digital engines that drive growth, speed, and interstellar user experiences. WordPress was the launchpad. Next.js is the rocket.
+                        Every capability I ship — messaging automation, lead generation, custom CRM, in-house booking — runs as a first-party, observable module behind strongly-typed contracts. Memory-safe boundaries, not third-party glue. WordPress was the launchpad; compiled, self-hosted infrastructure is the destination.
                     </p>
                 </div>
             </section>
 
             <div className="relative py-20 overflow-hidden z-20">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.12),transparent_50%),radial-gradient(circle_at_bottom,rgba(16,185,129,0.10),transparent_45%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.12),transparent_50%),radial-gradient(circle_at_bottom,rgba(124,58,237,0.10),transparent_45%)]" />
 
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
                     <motion.div
@@ -150,8 +166,8 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                         transition={{ duration: 0.6, ease: 'easeOut' }}
                         className="glass-panel relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 md:p-8"
                     >
-                        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-400/40 to-transparent" />
+                        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-violet-400/40 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
 
                         <div className="relative space-y-6 sm:space-y-8">
                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
@@ -159,7 +175,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                     ZH
                                 </div>
                                 <div className="space-y-0.5 sm:space-y-1">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400">02.2 — Stack & Services</p>
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-violet-400">02.2 — Stack & Services</p>
                                     <p className="text-white text-base sm:text-lg font-bold tracking-tight">Real brand marks, not placeholders.</p>
                                 </div>
                             </div>
@@ -220,7 +236,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full min-w-0">
                                 <div className="w-full min-w-0 rounded-2xl sm:rounded-[1.5rem] border border-white/10 bg-white/5 p-4 sm:p-6">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-emerald-400 mb-3 sm:mb-4">Website services</p>
+                                    <p className="text-[10px] font-black uppercase tracking-wider text-violet-400 mb-3 sm:mb-4">Website services</p>
                                     <div className="space-y-2.5 sm:space-y-3">
                                         {[
                                             'Custom code websites',
@@ -229,7 +245,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                             'Migrations, landing pages, ecommerce',
                                         ].map((item) => (
                                             <div key={item} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/30 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-white/90">
-                                                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+                                                <span className="h-2 w-2 rounded-full bg-violet-500 shrink-0 shadow-[0_0_10px_rgba(124,58,237,0.8)]" />
                                                 <span className="font-medium leading-snug break-words min-w-0 flex-1">{item}</span>
                                             </div>
                                         ))}
@@ -304,7 +320,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                             className="absolute text-5xl md:text-8xl font-black text-center text-white px-4"
                         >
                             CRAFTING <br />
-                            <span className="bg-gradient-to-r from-teal-500 to-cyan-400 bg-clip-text text-transparent">REALITIES.</span>
+                            <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">REALITIES.</span>
                         </motion.div>
                     </div>
                 </div>
@@ -320,17 +336,17 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                             whileHover={{ y: -10, scale: 1.02 }}
                             className="md:col-span-2 glass-panel p-6 sm:p-10 lg:p-12 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.5rem] flex flex-col justify-between min-h-[220px] sm:min-h-[320px] lg:h-[400px] group transition-all duration-500 hover:border-purple-500/50"
                         >
-                            <Cpu className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-emerald-500 mb-4 sm:mb-6 group-hover:rotate-12 transition-transform" />
+                            <Cpu className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-violet-500 mb-4 sm:mb-6 group-hover:rotate-12 transition-transform" />
                             <div>
                                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-3 sm:mb-4 italic">Next-Gen Stack</h3>
-                                <p className="text-gray-500 text-sm sm:text-base lg:text-lg">Next.js 15, React 19, TypeScript, Payload 3, and Tailwind 4. The bleeding edge of SaaS development.</p>
+                                <p className="text-gray-500 text-sm sm:text-base lg:text-lg">Next.js 16, React 19, TypeScript, and Tailwind 4 on the frontend — compiled, memory-safe boundaries for the compute-heavy paths. The bleeding edge, held to an engineering standard.</p>
                             </div>
                         </motion.div>
                         <motion.div
                             whileHover={{ y: -10, scale: 1.02 }}
-                            className="glass-panel p-6 sm:p-10 lg:p-12 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.5rem] bg-emerald-600/10 border-emerald-500/20 min-h-[220px] sm:min-h-[320px] lg:h-[400px] flex flex-col justify-between group transition-all duration-500 hover:border-teal-500/50"
+                            className="glass-panel p-6 sm:p-10 lg:p-12 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.5rem] bg-violet-600/10 border-violet-500/20 min-h-[220px] sm:min-h-[320px] lg:h-[400px] flex flex-col justify-between group transition-all duration-500 hover:border-blue-500/50"
                         >
-                            <Zap className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-teal-400 mb-4 sm:mb-6 group-hover:scale-125 transition-transform" />
+                            <Zap className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-blue-400 mb-4 sm:mb-6 group-hover:scale-125 transition-transform" />
                             <div>
                                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-3 sm:mb-4 italic">Speed.</h3>
                                 <p className="text-gray-500 text-sm sm:text-base lg:text-lg font-medium">Core Web Vitals optimized out of the box. 100/100 performance scores aren&apos;t a goal—they&apos;re the baseline.</p>
@@ -340,12 +356,18 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                 </div>
             </section>
 
+            <SystemArchitecture />
+
+            <ConcurrencyLockLab />
+
+            <BookingRaceDemo />
+
             <section id="pricing" className="relative py-16 sm:py-24 lg:py-40 px-4 sm:px-6 lg:px-20 overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.10),transparent_40%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.10),transparent_40%)]" />
 
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="max-w-3xl mb-8 sm:mb-14">
-                        <h2 className="text-xs font-black uppercase tracking-[0.4em] sm:tracking-[0.5em] text-emerald-500 mb-3 sm:mb-4">04 — Pricing</h2>
+                        <h2 className="text-xs font-black uppercase tracking-[0.4em] sm:tracking-[0.5em] text-violet-500 mb-3 sm:mb-4">04 — Pricing</h2>
                         <h3 className="text-3xl sm:text-5xl md:text-7xl font-black text-white italic tracking-tighter uppercase leading-none mb-4 sm:mb-6">
                             Choose the <span className="text-gray-800">build</span>
                         </h3>
@@ -362,14 +384,14 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                 price: '$1.5k+',
                                 summary: 'A tailored site for brands that need a clean custom build.',
                                 features: ['Custom UI system', 'Responsive build', 'Basic CMS or forms', 'Fast delivery'],
-                                accent: 'from-emerald-500 to-teal-500',
+                                accent: 'from-violet-500 to-blue-500',
                             },
                             {
                                 name: 'WordPress Website',
                                 price: '$900+',
                                 summary: 'A polished WordPress site for content, services, or marketing.',
                                 features: ['Theme or custom build', 'SEO-ready structure', 'Content setup', 'Plugin support'],
-                                accent: 'from-teal-500 to-cyan-500',
+                                accent: 'from-blue-500 to-cyan-500',
                                 featured: true,
                             },
                             {
@@ -377,14 +399,14 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                 price: '$4.5k+',
                                 summary: 'For product systems, dashboards, and scalable SaaS builds.',
                                 features: ['Auth + dashboards', 'API integrations', 'Database setup', 'Launch support'],
-                                accent: 'from-cyan-500 to-emerald-400',
+                                accent: 'from-cyan-500 to-violet-400',
                             },
                             {
                                 name: 'Custom Order',
                                 price: 'Custom',
                                 summary: 'For larger, mixed-scope work like ecommerce, CRM, and migrations.',
                                 features: ['Multi-page build', 'CRM + automation', 'Ecommerce or SaaS', 'Ongoing support'],
-                                accent: 'from-emerald-500 to-cyan-500',
+                                accent: 'from-violet-500 to-cyan-500',
                             },
                         ].map((plan) => (
                             <motion.div
@@ -392,12 +414,12 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                 initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6 }}
-                                className={`snap-start shrink-0 w-[80vw] sm:w-[72vw] md:w-[28rem] lg:w-[30rem] glass-panel relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 border ${plan.featured ? 'border-emerald-500/30 bg-white/5' : 'border-white/10'}`}
+                                className={`snap-start shrink-0 w-[80vw] sm:w-[72vw] md:w-[28rem] lg:w-[30rem] glass-panel relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] p-5 sm:p-8 border ${plan.featured ? 'border-violet-500/30 bg-white/5' : 'border-white/10'}`}
                             >
                                 <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${plan.accent} opacity-80`} />
                                 <div className="flex items-start justify-between gap-3 mb-5 sm:mb-8">
                                     <div className="min-w-0">
-                                        <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.4em] sm:tracking-[0.5em] text-emerald-500 mb-2 sm:mb-3">Package</p>
+                                        <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.4em] sm:tracking-[0.5em] text-violet-500 mb-2 sm:mb-3">Package</p>
                                         <h4 className="text-xl sm:text-2xl lg:text-3xl font-black text-white italic tracking-tight uppercase leading-tight">{plan.name}</h4>
                                         <p className="text-gray-400 mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed">{plan.summary}</p>
                                     </div>
@@ -409,7 +431,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                                 <div className="space-y-2 sm:space-y-3 mb-5 sm:mb-8">
                                     {plan.features.map((feature) => (
                                         <div key={feature} className="flex items-center gap-3 rounded-xl sm:rounded-2xl border border-white/5 bg-black/20 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white/80">
-                                            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 flex-shrink-0 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.75)]" />
+                                            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 flex-shrink-0 rounded-full bg-violet-500 shadow-[0_0_12px_rgba(124,58,237,0.75)]" />
                                             {feature}
                                         </div>
                                     ))}
