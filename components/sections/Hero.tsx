@@ -1,20 +1,10 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
+import Image from 'next/image'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
-
-// Real WebGL logo — client-only, flat gradient "Z" as the loading fallback.
-const BrandLogo3D = dynamic(() => import('@/components/three/BrandLogo3D'), {
-    ssr: false,
-    loading: () => (
-        <div className="flex h-full w-full items-center justify-center">
-            <span className="text-7xl font-black italic bg-gradient-to-br from-violet-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">Z</span>
-        </div>
-    ),
-})
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -24,6 +14,7 @@ const floatTransition = (duration: number, delay = 0): Transition => ({
 })
 
 export function Hero() {
+    const reduced = useReducedMotion()
     return (
         <section id="hero" className="relative min-h-screen flex items-center overflow-x-hidden">
 
@@ -138,16 +129,37 @@ export function Hero() {
                         {/* Rotating gradient border */}
                         <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* 3D brand logo card — real WebGL Z mark */}
-                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#06060a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(124,58,237,0.18)]">
+                        {/* Avatar scan card — wireframe systems-architecture head */}
+                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#04060a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.2)]">
                             <div className="aspect-[3/4] relative">
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.18),transparent_65%)]" />
-                                <BrandLogo3D className="absolute inset-0" />
+                                <Image
+                                    src="/images/hero-avatar.jpg"
+                                    alt="Zhovon Systems Architecture — wireframe compute avatar"
+                                    fill
+                                    priority
+                                    className="object-cover"
+                                    style={{ objectPosition: '26% 42%' }}
+                                    sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 440px"
+                                />
 
-                                {/* Brand tag */}
+                                {/* Scan line sweeping the avatar */}
+                                {!reduced && (
+                                    <motion.div
+                                        aria-hidden
+                                        className="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent via-cyan-400/25 to-transparent"
+                                        initial={{ top: '-10%' }}
+                                        animate={{ top: ['-10%', '110%'] }}
+                                        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                                    >
+                                        <div className="absolute inset-x-0 top-1/2 h-px bg-cyan-300/70 shadow-[0_0_14px_rgba(103,232,249,0.7)]" />
+                                    </motion.div>
+                                )}
+
+                                {/* Readability + brand tag */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
                                     <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
-                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-violet-400 mb-0.5">Zhovon Systems</p>
+                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems</p>
                                         <p className="text-white font-black text-xs sm:text-sm tracking-tight">Engineer-grade infrastructure</p>
                                     </div>
                                 </div>
