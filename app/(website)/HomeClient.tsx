@@ -13,6 +13,7 @@ import { Terminal } from '@/components/sections/Terminal'
 import { Project } from '@/data/projects'
 
 import { About } from '@/components/sections/About'
+import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -339,6 +340,8 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                     </div>
                 </div>
             </section>
+
+            <ConcurrencyLockLab />
 
             <section id="pricing" className="relative py-16 sm:py-24 lg:py-40 px-4 sm:px-6 lg:px-20 overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.10),transparent_40%)]" />

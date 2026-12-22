@@ -28,14 +28,16 @@ Reframe the narrative from "web developer" to "systems/infrastructure engineer."
 - [~] Nav labels left as-is ("Contact Protocol" already fits the voice).
 **Done when:** copy reads senior, no typos, versions correct, build green. ✅
 
-## Task 2 — Concurrency-Lock Lab (flagship interactive widget)  ⬜
+## Task 2 — Concurrency-Lock Lab (flagship interactive widget)  ✅
 The single most impressive element from the blueprint. Pure client-side TS/React.
-- [ ] New `components/live/ConcurrencyLockLab.tsx` — interactive Mutex / RWLock / TTL-lease sim.
-- [ ] Visitor injects competing lock requests; live timeline bars show acquire/wait/expire.
-- [ ] Deterministic state machine (no fake `setTimeout` animations — real modeled state).
-- [ ] Add as a new homepage section with proper heading ("Concurrency-Lock Lab").
-- [ ] Reduced-motion fallback: static snapshot of a resolved timeline.
-**Done when:** widget is interactive, correct, 60fps, mobile-safe, build green.
+- [x] New `components/live/ConcurrencyLockLab.tsx` — interactive Mutex / RWLock / TTL-lease sim.
+- [x] Visitor injects competing lock requests; live timeline bars show acquire/wait/expire.
+- [x] Deterministic tick-based scheduler (schedule computed up front, revealed per tick — no fake timers).
+- [x] Added as homepage section (`#lock-lab`) before pricing.
+- [x] Reduced-motion fallback: jumps straight to the fully-resolved schedule.
+- [x] Browser-verified: Mutex = strict FIFO single-holder; RWLock = concurrent readers +
+      exclusive writer + writer-fairness (reader_4 waits behind writer_3). Zero race violations.
+**Done when:** widget is interactive, correct, 60fps, mobile-safe, build green. ✅
 
 ## Task 3 — Live Systems Architecture diagram  ⬜
 Interactive version of the blueprint's Figure 1.
