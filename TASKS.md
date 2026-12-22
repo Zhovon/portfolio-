@@ -1,0 +1,82 @@
+# Portfolio Upgrade — Engineer-Grade Repositioning
+
+**Source of truth for this effort.** Derived from the "Zhovon Master Engineering Blueprint."
+We do **not** rebuild in Rust/Go/microservices. We make the *existing Next.js 16 / Vercel
+portfolio* convincingly present Zhovon as an engineer-grade, self-hosted infrastructure
+builder — using real, client-side interactive set-pieces instead of prose.
+
+Work top-to-bottom. Each task is independently shippable (build stays green). Check off as done.
+
+---
+
+## Guiding principles
+- Keep the Next.js/Vercel/Supabase stack. No rewrite.
+- Every "wow" element runs client-side in the visitor's browser — no backend theater.
+- `npm run build` must pass after each task. No new lint **errors** (pre-existing warnings OK).
+- Respect `prefers-reduced-motion`. Zero layout shift (CLS 0) on new set-pieces.
+- Dark sci-fi theme: black bg, emerald/teal/purple, `glass-panel`, uppercase tracking labels.
+
+---
+
+## Task 1 — Positioning & copy pass  ⬜
+Reframe the narrative from "web developer" to "systems/infrastructure engineer."
+- [ ] Fix velocity section copy in `HomeClient.tsx` (typo `I don"t` → `I don't`; tighten message).
+- [ ] Reframe the "velocity" manifesto toward: first-party systems, memory-safe boundaries,
+      observable modules, strongly-typed contracts — in Zhovon's voice, not buzzword soup.
+- [ ] Fix the "Next-Gen Stack" card: it says "Next.js 15" — we're on **Next.js 16 / React 19**.
+- [ ] Add a one-line "Engineering Proof Point" tagline under the hero headline.
+- [ ] Nav label pass if needed (keep "Contact Protocol" vibe — it fits).
+**Done when:** copy reads senior, no typos, versions correct, build green.
+
+## Task 2 — Concurrency-Lock Lab (flagship interactive widget)  ⬜
+The single most impressive element from the blueprint. Pure client-side TS/React.
+- [ ] New `components/live/ConcurrencyLockLab.tsx` — interactive Mutex / RWLock / TTL-lease sim.
+- [ ] Visitor injects competing lock requests; live timeline bars show acquire/wait/expire.
+- [ ] Deterministic state machine (no fake `setTimeout` animations — real modeled state).
+- [ ] Add as a new homepage section with proper heading ("Concurrency-Lock Lab").
+- [ ] Reduced-motion fallback: static snapshot of a resolved timeline.
+**Done when:** widget is interactive, correct, 60fps, mobile-safe, build green.
+
+## Task 3 — Live Systems Architecture diagram  ⬜
+Interactive version of the blueprint's Figure 1.
+- [ ] New `components/live/SystemArchitecture.tsx` — client → Caddy → services → PG/Redis.
+- [ ] Hover/tap a node to reveal its contract/responsibility (data from an array, not prose).
+- [ ] Subtle animated request-flow pulses along edges (respect reduced-motion).
+- [ ] Add as homepage section near "core."
+**Done when:** diagram renders, nodes interactive, no CLS, build green.
+
+## Task 4 — Z/S animated brand monogram + preloader  ⬜
+- [ ] `components/background/ZSMonogram.tsx` — Z↔S monogram, scroll/load transition.
+- [ ] Use it in the nav (replace plain "ZHOVON" wordmark lockup) + as a lightweight preloader.
+- [ ] SVG vector fallback for header/favicon/print contexts; zero layout shift.
+**Done when:** monogram animates smoothly, degrades cleanly, build green.
+
+## Task 5 — Case studies reframed as "Engineering Proof Points"  ⬜
+- [ ] Rewrite the strongest 3–5 entries in `data/projects.ts` using the blueprint's framing:
+      Capability / Deliverable / **Engineering Proof Point** (the hard technical fact).
+- [ ] Ensure case-study page (`projects/[slug]`) renders the proof-point field.
+**Done when:** top case studies read engineer-grade, pages render, build green.
+
+## Task 6 — Booking "no double-booking" demo  ⬜
+- [ ] Small client-side demo visualizing `SELECT ... FOR UPDATE` row-locking: N concurrent
+      booking attempts on one slot → exactly one winner, rest rejected, shown live.
+- [ ] Ties the blueprint's real booking-engine claim to something a visitor can *see*.
+**Done when:** demo deterministic + clear, build green.
+
+## Task 7 — (Stretch) One real Rust/Wasm module  ⬜
+Only if Tasks 1–6 land with time to spare. Authenticity, not necessity.
+- [ ] `packages/wasm-core` crate exposing the lock-engine step function via `wasm-pack`.
+- [ ] Wire it into the Concurrency-Lock Lab behind a feature flag; JS fallback stays default.
+**Done when:** wasm loads cleanly OR is cleanly deferred; build green either way.
+
+## Task 8 — Polish, perf, and ship  ⬜
+- [ ] Reduced-motion audit across new set-pieces.
+- [ ] Lighthouse/CLS sanity check on new sections.
+- [ ] Clear up any new lint warnings introduced by this work.
+- [ ] Final `npm run build`; update `MEMORY.md` with the decision log.
+**Done when:** build green, no regressions, memory updated.
+
+---
+
+### Progress log
+- _(append one line per task as completed)_
