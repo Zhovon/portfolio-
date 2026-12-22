@@ -41,7 +41,7 @@ export function ZSMonogram({ size = 32, className = '' }: { size?: number; class
             >
                 <span
                     style={{ ...glyphStyle, position: 'static' }}
-                    className="bg-gradient-to-br from-emerald-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent"
+                    className="bg-gradient-to-br from-violet-300 via-blue-300 to-cyan-400 bg-clip-text text-transparent"
                 >
                     Z
                 </span>
@@ -63,13 +63,13 @@ export function ZSMonogram({ size = 32, className = '' }: { size?: number; class
             >
                 <span
                     style={glyphStyle}
-                    className="bg-gradient-to-br from-emerald-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent"
+                    className="bg-gradient-to-br from-violet-300 via-blue-300 to-cyan-400 bg-clip-text text-transparent"
                 >
                     Z
                 </span>
                 <span
                     style={{ ...glyphStyle, transform: 'rotateY(180deg)' }}
-                    className="bg-gradient-to-br from-cyan-400 via-teal-300 to-emerald-300 bg-clip-text text-transparent"
+                    className="bg-gradient-to-br from-cyan-400 via-blue-300 to-violet-300 bg-clip-text text-transparent"
                 >
                     S
                 </span>
@@ -113,12 +113,12 @@ export function ZSPreloader() {
                         className="flex flex-col items-center gap-4"
                     >
                         <div className="relative">
-                            <div className="absolute inset-[-16px] rounded-full bg-emerald-500/20 blur-2xl" />
+                            <div className="absolute inset-[-16px] rounded-full bg-violet-500/20 blur-2xl" />
                             <ZSMonogram size={72} />
                         </div>
                         <div className="h-px w-24 overflow-hidden bg-white/10">
                             <motion.div
-                                className="h-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                                className="h-full bg-gradient-to-r from-violet-400 to-cyan-400"
                                 initial={{ x: '-100%' }}
                                 animate={{ x: '0%' }}
                                 transition={{ duration: 0.9, ease: 'easeInOut' }}

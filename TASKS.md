@@ -95,7 +95,17 @@ Authenticity: the lock_engine is genuinely compiled Rust, not just TS.
 
 ---
 
-### All 8 tasks complete. Not pushed (testing on localhost per user).
+### Tasks 1–8 complete. Not pushed (testing on localhost per user).
+
+## Task 9 — Real WebGL 3D hero (your face in 3D)  ⬜
+Blueprint called for a 3D avatar / WebGL face element; it was missing from the portfolio.
+Three.js + @react-three/fiber + drei are already installed.
+- [ ] `components/live/HeroFace3D.tsx` — r3f Canvas, photo (`rashed-avatar.png`) on a 3D card.
+- [ ] Cursor-driven tilt + gentle idle float + depth; genuine WebGL, not CSS.
+- [ ] Mount inside the existing hero photo card (keep glow, border, name tag, badges).
+- [ ] SSR-safe (dynamic import, ssr:false) with the flat <Image> as the loading fallback.
+- [ ] Reduced-motion: static card, no tilt/float.
+**Done when:** 3D card renders + tilts, no WebGL console errors, build green.
 
 ---
 

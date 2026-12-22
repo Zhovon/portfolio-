@@ -72,7 +72,7 @@ export function Projects({ projects }: { projects?: Project[] }) {
             <div className="lg:hidden px-4 sm:px-6 py-16 sm:py-24">
                 <div className="mb-10">
                     <h2 className="text-5xl sm:text-6xl font-black tracking-tighter text-white/10 uppercase leading-none mb-2">Artifacts</h2>
-                    <span className="text-xs font-mono text-emerald-500 animate-pulse">[ SCANNING_DATA... ]</span>
+                    <span className="text-xs font-mono text-violet-500 animate-pulse">[ SCANNING_DATA... ]</span>
                 </div>
                 <div className="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory -mx-4 sm:-mx-6 px-4 sm:px-6 scrollbar-hide">
                     {projectsToRender.map((project, i) => (
@@ -99,7 +99,7 @@ export function Projects({ projects }: { projects?: Project[] }) {
                             initial={{ opacity: 0, x: 50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1, delay: 0.5 }}
-                            className="text-xs font-mono text-emerald-500 animate-pulse"
+                            className="text-xs font-mono text-violet-500 animate-pulse"
                         >
                             [ SCANNING_DATA... ]
                         </motion.span>
@@ -118,7 +118,7 @@ export function Projects({ projects }: { projects?: Project[] }) {
                 <div className="absolute bottom-20 left-20 right-20 h-[1px] bg-white/5">
                     <motion.div
                         style={{ scaleX: scrollYProgressHorizontal }}
-                        className="h-full bg-emerald-500 origin-left"
+                        className="h-full bg-violet-500 origin-left"
                     />
                 </div>
             </div>

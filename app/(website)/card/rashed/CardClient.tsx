@@ -310,7 +310,7 @@ export function CardClient() {
                             onClick={handleCopy}
                             className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2.5 text-[10px] font-black uppercase tracking-wider text-white/60 hover:text-white hover:border-white/20 transition-all"
                         >
-                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copied ? <Check className="w-3.5 h-3.5 text-violet-400" /> : <Copy className="w-3.5 h-3.5" />}
                             {copied ? 'Copied!' : 'Copy Link'}
                         </button>
                         <a

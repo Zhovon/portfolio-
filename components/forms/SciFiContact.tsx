@@ -38,14 +38,14 @@ export function SciFiContact() {
         <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-2xl mx-auto glass-panel p-8 md:p-12 rounded-[2.5rem] border border-emerald-500/20 relative overflow-hidden"
+            className="w-full max-w-2xl mx-auto glass-panel p-8 md:p-12 rounded-[2.5rem] border border-violet-500/20 relative overflow-hidden"
         >
             {/* Background scanner line */}
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent opacity-50 animate-pulse" />
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent opacity-50 animate-pulse" />
 
             <div className="flex items-center gap-4 mb-8 border-b border-white/5 pb-6">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                    <Terminal className="w-6 h-6 text-emerald-400" />
+                <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center border border-violet-500/20">
+                    <Terminal className="w-6 h-6 text-violet-400" />
                 </div>
                 <div>
                     <h3 className="text-white font-black uppercase tracking-widest text-xl">Secure Protocol</h3>
@@ -59,7 +59,7 @@ export function SciFiContact() {
                     animate={{ scale: 1, opacity: 1 }}
                     className="flex flex-col items-center justify-center py-12 text-center"
                 >
-                    <CheckCircle2 className="w-20 h-20 text-emerald-500 mb-6" />
+                    <CheckCircle2 className="w-20 h-20 text-violet-500 mb-6" />
                     <h4 className="text-2xl font-black text-white uppercase tracking-widest mb-2">Transmission Received</h4>
                     <p className="text-gray-400 font-medium">Your message has been securely routed to my direct terminal.</p>
                 </motion.div>
@@ -83,42 +83,42 @@ export function SciFiContact() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Identity</label>
+                            <label className="text-[10px] font-bold uppercase tracking-widest text-violet-500">Identity</label>
                             <input 
                                 required
                                 name="name"
                                 type="text"
                                 placeholder="YOUR NAME"
-                                className="w-full bg-black/40 border border-white/10 hover:border-emerald-500/50 focus:border-emerald-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors italic"
+                                className="w-full bg-black/40 border border-white/10 hover:border-violet-500/50 focus:border-violet-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors italic"
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Return Address</label>
+                            <label className="text-[10px] font-bold uppercase tracking-widest text-violet-500">Return Address</label>
                             <input 
                                 required
                                 name="email"
                                 type="email"
                                 placeholder="YOUR EMAIL"
-                                className="w-full bg-black/40 border border-white/10 hover:border-emerald-500/50 focus:border-emerald-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors italic"
+                                className="w-full bg-black/40 border border-white/10 hover:border-violet-500/50 focus:border-violet-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors italic"
                             />
                         </div>
                     </div>
                     
                     <div className="space-y-2">
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-emerald-500">Payload</label>
+                        <label className="text-[10px] font-bold uppercase tracking-widest text-violet-500">Payload</label>
                         <textarea 
                             required
                             name="message"
                             placeholder="INITIALIZE TRANSMISSION..."
                             rows={5}
-                            className="w-full bg-black/40 border border-white/10 hover:border-emerald-500/50 focus:border-emerald-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors resize-none italic"
+                            className="w-full bg-black/40 border border-white/10 hover:border-violet-500/50 focus:border-violet-500 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-colors resize-none italic"
                         />
                     </div>
 
                     <button 
                         type="submit"
                         disabled={status === 'transmitting'}
-                        className="w-full relative group overflow-hidden bg-emerald-500 text-black font-black uppercase tracking-[0.2em] text-xs py-4 rounded-xl transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-3"
+                        className="w-full relative group overflow-hidden bg-violet-500 text-black font-black uppercase tracking-[0.2em] text-xs py-4 rounded-xl transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center gap-3"
                     >
                         {status === 'transmitting' ? (
                             <>

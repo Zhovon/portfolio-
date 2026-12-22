@@ -225,10 +225,10 @@ export function ConcurrencyLockLab() {
 
     return (
         <section id="lock-lab" className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-20">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.08),transparent_45%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(124,58,237,0.08),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.08),transparent_45%)]" />
             <div className="relative max-w-6xl mx-auto">
                 <div className="mb-8 sm:mb-10 max-w-2xl">
-                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-emerald-500 mb-3 flex items-center gap-2">
+                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-violet-500 mb-3 flex items-center gap-2">
                         <Lock className="w-3.5 h-3.5" /> lock_engine · live
                     </p>
                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white italic tracking-tighter mb-4">
@@ -249,7 +249,7 @@ export function ConcurrencyLockLab() {
                                     onClick={() => changeMode(m)}
                                     className={`px-3 sm:px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-widest border transition-all ${
                                         mode === m
-                                            ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
+                                            ? 'bg-violet-500/15 border-violet-500/50 text-violet-300'
                                             : 'border-white/10 text-white/50 hover:text-white/80 hover:border-white/25'
                                     }`}
                                 >
@@ -265,7 +265,7 @@ export function ConcurrencyLockLab() {
                             <button
                                 onClick={play}
                                 disabled={reduced}
-                                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-widest hover:bg-violet-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                                 {playing ? 'Pause' : tick >= maxTick ? 'Replay' : 'Play'}
@@ -289,7 +289,7 @@ export function ConcurrencyLockLab() {
                                     <button
                                         onClick={() => inject('write')}
                                         disabled={workers.length >= 8}
-                                        className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-emerald-500/30 text-emerald-300 text-[10px] font-black uppercase tracking-widest hover:bg-emerald-500/10 transition-colors disabled:opacity-40"
+                                        className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-violet-500/30 text-violet-300 text-[10px] font-black uppercase tracking-widest hover:bg-violet-500/10 transition-colors disabled:opacity-40"
                                     >
                                         <Plus className="w-3 h-3" /> Writer
                                     </button>
@@ -298,7 +298,7 @@ export function ConcurrencyLockLab() {
                                 <button
                                     onClick={() => inject('write')}
                                     disabled={workers.length >= 8}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-emerald-500/30 text-emerald-300 text-[10px] font-black uppercase tracking-widest hover:bg-emerald-500/10 transition-colors disabled:opacity-40"
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-violet-500/30 text-violet-300 text-[10px] font-black uppercase tracking-widest hover:bg-violet-500/10 transition-colors disabled:opacity-40"
                                 >
                                     <Plus className="w-3 h-3" /> Inject request
                                 </button>
@@ -347,7 +347,7 @@ export function ConcurrencyLockLab() {
                                             <span
                                                 className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
                                                     statusOf(w) === 'HOLDING' || statusOf(w) === 'READING'
-                                                        ? 'text-emerald-300 bg-emerald-500/10'
+                                                        ? 'text-violet-300 bg-violet-500/10'
                                                         : statusOf(w) === 'WAITING'
                                                           ? 'text-amber-300 bg-amber-500/10'
                                                           : statusOf(w) === 'EXPIRING'
@@ -369,7 +369,7 @@ export function ConcurrencyLockLab() {
                                                     s === 'hold'
                                                         ? w.kind === 'read'
                                                             ? 'bg-cyan-500/70 shadow-[0_0_10px_rgba(34,211,238,0.4)]'
-                                                            : 'bg-emerald-500/80 shadow-[0_0_10px_rgba(16,185,129,0.5)]'
+                                                            : 'bg-violet-500/80 shadow-[0_0_10px_rgba(124,58,237,0.5)]'
                                                         : s === 'expire'
                                                           ? 'bg-red-500/70 shadow-[0_0_10px_rgba(239,68,68,0.5)]'
                                                           : s === 'wait'
@@ -388,7 +388,7 @@ export function ConcurrencyLockLab() {
                     {/* Legend */}
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-5 border-t border-white/5">
                         <Legend swatch="bg-amber-500/25 border border-amber-500/40" label="Waiting" />
-                        <Legend swatch="bg-emerald-500/80" label="Holding (write)" />
+                        <Legend swatch="bg-violet-500/80" label="Holding (write)" />
                         {mode === 'rwlock' && <Legend swatch="bg-cyan-500/70" label="Reading (shared)" />}
                         {mode === 'ttl' && <Legend swatch="bg-red-500/70" label="Lease expiry" />}
                         <Legend swatch="bg-white/[0.04]" label="Released" />

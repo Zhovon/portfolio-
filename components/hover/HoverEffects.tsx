@@ -87,10 +87,10 @@ export function HoverCard({
 
 // Color mapping for tech stack
 const techColors: Record<string, string> = {
-  'nextjs': 'from-emerald-500 to-emerald-600',
+  'nextjs': 'from-violet-500 to-violet-600',
   'react': 'from-blue-500 to-blue-600',
   'typescript': 'from-violet-500 to-purple-600',
-  'supabase': 'from-teal-500 to-teal-600',
+  'supabase': 'from-blue-500 to-blue-600',
   'nodejs': 'from-green-500 to-green-600',
   'html': 'from-orange-500 to-orange-600',
   'css': 'from-pink-500 to-pink-600',

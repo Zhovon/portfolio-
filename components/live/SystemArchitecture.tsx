@@ -121,12 +121,12 @@ function NodeChip({
             onClick={() => onSelect(node.id)}
             className={`group w-full text-left rounded-xl border px-3 py-2.5 transition-all ${
                 active
-                    ? 'border-emerald-500/60 bg-emerald-500/10 shadow-[0_0_24px_rgba(16,185,129,0.15)]'
+                    ? 'border-violet-500/60 bg-violet-500/10 shadow-[0_0_24px_rgba(124,58,237,0.15)]'
                     : 'border-white/10 bg-white/[0.03] hover:border-white/25'
             }`}
         >
             <div className="flex items-center gap-2.5">
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${active ? 'border-emerald-500/40 bg-black/40' : 'border-white/10 bg-black/40'} ${accent}`}>
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${active ? 'border-violet-500/40 bg-black/40' : 'border-white/10 bg-black/40'} ${accent}`}>
                     <Icon className="h-3.5 w-3.5" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -142,10 +142,10 @@ function FlowConnector({ vertical = false }: { vertical?: boolean }) {
     const reduce = useReducedMotion()
     if (vertical) {
         return (
-            <div className="relative mx-auto h-6 w-px bg-gradient-to-b from-emerald-500/40 to-teal-500/10">
+            <div className="relative mx-auto h-6 w-px bg-gradient-to-b from-violet-500/40 to-blue-500/10">
                 {!reduce && (
                     <motion.span
-                        className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]"
+                        className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(124,58,237,0.9)]"
                         animate={{ top: ['0%', '100%'] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
                     />
@@ -154,10 +154,10 @@ function FlowConnector({ vertical = false }: { vertical?: boolean }) {
         )
     }
     return (
-        <div className="relative hidden h-px w-full self-center bg-gradient-to-r from-emerald-500/40 to-teal-500/10 lg:block">
+        <div className="relative hidden h-px w-full self-center bg-gradient-to-r from-violet-500/40 to-blue-500/10 lg:block">
             {!reduce && (
                 <motion.span
-                    className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]"
+                    className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(124,58,237,0.9)]"
                     animate={{ left: ['0%', '100%'] }}
                     transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
                 />
@@ -172,10 +172,10 @@ export function SystemArchitecture() {
 
     return (
         <section id="architecture" className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-20">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,58,237,0.08),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.07),transparent_45%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,58,237,0.08),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(124,58,237,0.07),transparent_45%)]" />
             <div className="relative max-w-6xl mx-auto">
                 <div className="mb-8 sm:mb-10 max-w-2xl">
-                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-emerald-500 mb-3 flex items-center gap-2">
+                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-violet-500 mb-3 flex items-center gap-2">
                         <Boxes className="w-3.5 h-3.5" /> system topology · live
                     </p>
                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white italic tracking-tighter mb-4">
@@ -198,7 +198,7 @@ export function SystemArchitecture() {
 
                         {/* Caddy */}
                         <div className="flex flex-col justify-center gap-2">
-                            <NodeChip node={CADDY} active={active === CADDY.id} onSelect={setActive} icon={Shield} accent="text-emerald-400" />
+                            <NodeChip node={CADDY} active={active === CADDY.id} onSelect={setActive} icon={Shield} accent="text-violet-400" />
                         </div>
 
                         <FlowConnector />
@@ -207,7 +207,7 @@ export function SystemArchitecture() {
                         {/* Services */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                             {SERVICES.map((s) => (
-                                <NodeChip key={s.id} node={s} active={active === s.id} onSelect={setActive} icon={Cpu} accent="text-teal-400" />
+                                <NodeChip key={s.id} node={s} active={active === s.id} onSelect={setActive} icon={Cpu} accent="text-blue-400" />
                             ))}
                         </div>
                     </div>
@@ -233,11 +233,11 @@ export function SystemArchitecture() {
                         className="mt-5 rounded-2xl border border-white/10 bg-black/40 p-4 sm:p-5"
                     >
                         <div className="flex items-center gap-2 mb-2">
-                            <span className="font-mono text-xs font-bold text-emerald-300">{node.label}</span>
+                            <span className="font-mono text-xs font-bold text-violet-300">{node.label}</span>
                             <span className="text-[8px] font-black uppercase tracking-[0.2em] text-white/40 rounded bg-white/5 px-1.5 py-0.5">{node.tag}</span>
                         </div>
                         <p className="text-sm text-white/80 leading-relaxed mb-2">{node.responsibility}</p>
-                        <p className="text-xs text-emerald-400/80 font-mono leading-relaxed">
+                        <p className="text-xs text-violet-400/80 font-mono leading-relaxed">
                             <span className="text-white/40">contract › </span>{node.contract}
                         </p>
                     </motion.div>

@@ -86,7 +86,7 @@ export function OrderClient() {
 
     return (
         <main className="min-h-screen bg-[#020202] pt-32 pb-20 px-6 lg:px-20 overflow-hidden relative">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.10),transparent_40%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(124,58,237,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(124,58,237,0.10),transparent_40%)]" />
             <div className="max-w-7xl mx-auto relative z-10">
                 <Link href="/" className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors mb-16 group">
                     <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -100,7 +100,7 @@ export function OrderClient() {
                         className="space-y-10"
                     >
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500 mb-4">05 — Order</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-violet-500 mb-4">05 — Order</p>
                             <h1 className="text-6xl md:text-8xl font-black text-white italic tracking-tighter uppercase leading-none mb-6">
                                 Start the <span className="text-gray-800">build</span>
                             </h1>
@@ -119,14 +119,14 @@ export function OrderClient() {
                                         key={plan.id}
                                         type="button"
                                         onClick={() => setSelectedPlan(plan.id)}
-                                        className={`snap-start text-left rounded-[1.75rem] border p-5 transition-all shrink-0 w-full md:w-[18rem] ${selected ? 'border-emerald-500/40 bg-white/5' : 'border-white/10 bg-white/[0.03] hover:border-white/20'}`}
+                                        className={`snap-start text-left rounded-[1.75rem] border p-5 transition-all shrink-0 w-full md:w-[18rem] ${selected ? 'border-violet-500/40 bg-white/5' : 'border-white/10 bg-white/[0.03] hover:border-white/20'}`}
                                     >
                                         <div className="flex items-center justify-between gap-4">
                                             <div>
                                                 <p className="text-sm font-black uppercase tracking-[0.35em] text-white">{plan.name}</p>
                                                 <p className="text-sm text-gray-400 mt-2 max-w-md">{plan.summary}</p>
                                             </div>
-                                            <span className="text-xs font-black uppercase tracking-[0.35em] text-emerald-400">{plan.price}</span>
+                                            <span className="text-xs font-black uppercase tracking-[0.35em] text-violet-400">{plan.price}</span>
                                         </div>
                                     </button>
                                 )
@@ -136,7 +136,7 @@ export function OrderClient() {
 
                         <div className="glass-panel rounded-[1.75rem] p-6 border border-white/10">
                             <div className="flex items-center gap-3 mb-4">
-                                <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                                <ShieldCheck className="w-5 h-5 text-violet-400" />
                                 <h2 className="text-sm font-black uppercase tracking-[0.4em] text-white">What this includes</h2>
                             </div>
                             <div className="grid gap-3 text-sm text-gray-400">
@@ -162,11 +162,11 @@ export function OrderClient() {
                         <div className="glass-panel rounded-[2rem] border border-white/10 overflow-hidden">
                             <div className="p-6 md:p-8 border-b border-white/10 bg-black/20">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                                        <Sparkles className="w-5 h-5 text-emerald-400" />
+                                    <div className="w-12 h-12 rounded-full bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
+                                        <Sparkles className="w-5 h-5 text-violet-400" />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500">Selected Package</p>
+                                        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-violet-500">Selected Package</p>
                                         <p className="text-xl font-black text-white italic uppercase tracking-tight">{activePlan.name}</p>
                                     </div>
                                 </div>
@@ -178,7 +178,7 @@ export function OrderClient() {
                                     <label className="space-y-2">
                                         <span className="text-[10px] font-black uppercase tracking-[0.35em] text-white/50">Your name</span>
                                         <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3">
-                                            <User className="w-4 h-4 text-emerald-400" />
+                                            <User className="w-4 h-4 text-violet-400" />
                                             <input
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
@@ -192,7 +192,7 @@ export function OrderClient() {
                                     <label className="space-y-2">
                                         <span className="text-[10px] font-black uppercase tracking-[0.35em] text-white/50">Email</span>
                                         <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3">
-                                            <Mail className="w-4 h-4 text-emerald-400" />
+                                            <Mail className="w-4 h-4 text-violet-400" />
                                             <input
                                                 type="email"
                                                 value={email}
@@ -209,7 +209,7 @@ export function OrderClient() {
                                     <label className="space-y-2">
                                         <span className="text-[10px] font-black uppercase tracking-[0.35em] text-white/50">Budget</span>
                                         <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3">
-                                            <DollarSign className="w-4 h-4 text-emerald-400" />
+                                            <DollarSign className="w-4 h-4 text-violet-400" />
                                             <input
                                                 value={budget}
                                                 onChange={(e) => setBudget(e.target.value)}
@@ -238,7 +238,7 @@ export function OrderClient() {
                                 <label className="space-y-2 block">
                                     <span className="text-[10px] font-black uppercase tracking-[0.35em] text-white/50">Project details</span>
                                     <div className="flex items-start gap-3 rounded-[1.5rem] border border-white/10 bg-black/25 px-4 py-4">
-                                        <MessageSquare className="w-4 h-4 text-emerald-400 mt-1" />
+                                        <MessageSquare className="w-4 h-4 text-violet-400 mt-1" />
                                         <textarea
                                             value={details}
                                             onChange={(e) => setDetails(e.target.value)}
@@ -257,7 +257,7 @@ export function OrderClient() {
                                 )}
 
                                 {success && (
-                                    <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+                                    <div className="rounded-2xl border border-violet-500/20 bg-violet-500/10 px-4 py-3 text-sm text-violet-300">
                                         Request received. I’ll review it and get back to you.
                                     </div>
                                 )}

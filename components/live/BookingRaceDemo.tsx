@@ -106,17 +106,17 @@ export function BookingRaceDemo() {
 
     return (
         <section id="booking-race" className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-20">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(16,185,129,0.07),transparent_45%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(124,58,237,0.07),transparent_45%)]" />
             <div className="relative max-w-5xl mx-auto">
                 <div className="mb-8 sm:mb-10 max-w-2xl">
-                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-emerald-500 mb-3 flex items-center gap-2">
+                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.4em] text-violet-500 mb-3 flex items-center gap-2">
                         <CalendarCheck className="w-3.5 h-3.5" /> booking engine · row lock
                     </p>
                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white italic tracking-tighter mb-4">
                         One Slot. No Double-Booking.
                     </h2>
                     <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-                        Fire five buyers at a single slot simultaneously. The slot row is held under <span className="font-mono text-emerald-400">SELECT … FOR UPDATE</span>, so the engine serializes the race — exactly one commit, the rest roll back. Replay it: the winner changes, the guarantee never does.
+                        Fire five buyers at a single slot simultaneously. The slot row is held under <span className="font-mono text-violet-400">SELECT … FOR UPDATE</span>, so the engine serializes the race — exactly one commit, the rest roll back. Replay it: the winner changes, the guarantee never does.
                     </p>
                 </div>
 
@@ -126,13 +126,13 @@ export function BookingRaceDemo() {
                         <div
                             className={`flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors ${
                                 slot.status === 'booked'
-                                    ? 'border-emerald-500/50 bg-emerald-500/10'
+                                    ? 'border-violet-500/50 bg-violet-500/10'
                                     : slot.status === 'locked'
                                       ? 'border-amber-500/40 bg-amber-500/5'
                                       : 'border-white/10 bg-white/[0.03]'
                             }`}
                         >
-                            <CalendarCheck className={`w-5 h-5 ${slot.status === 'booked' ? 'text-emerald-400' : slot.status === 'locked' ? 'text-amber-400' : 'text-white/50'}`} />
+                            <CalendarCheck className={`w-5 h-5 ${slot.status === 'booked' ? 'text-violet-400' : slot.status === 'locked' ? 'text-amber-400' : 'text-white/50'}`} />
                             <div>
                                 <p className="font-mono text-xs text-white/90 font-bold">slot #42 · Tue 14:00</p>
                                 <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/50">
@@ -144,7 +144,7 @@ export function BookingRaceDemo() {
                             <button
                                 onClick={fire}
                                 disabled={running}
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-black text-[10px] sm:text-[11px] font-black uppercase tracking-widest hover:bg-violet-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 <Zap className="w-3.5 h-3.5" /> Fire 5 concurrent
                             </button>
@@ -166,7 +166,7 @@ export function BookingRaceDemo() {
                                 transition={c.state === 'contending' ? { duration: 0.6, repeat: Infinity } : { duration: 0.2 }}
                                 className={`rounded-xl border p-3 text-center transition-colors ${
                                     c.state === 'confirmed'
-                                        ? 'border-emerald-500/50 bg-emerald-500/10'
+                                        ? 'border-violet-500/50 bg-violet-500/10'
                                         : c.state === 'rejected'
                                           ? 'border-red-500/30 bg-red-500/[0.06]'
                                           : c.state === 'contending'
@@ -176,7 +176,7 @@ export function BookingRaceDemo() {
                             >
                                 <p className="font-mono text-[10px] text-white/80 mb-1.5">client_{c.id}</p>
                                 <div className="flex items-center justify-center h-5">
-                                    {c.state === 'confirmed' && <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-emerald-300"><Check className="w-3 h-3" /> Booked</span>}
+                                    {c.state === 'confirmed' && <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-violet-300"><Check className="w-3 h-3" /> Booked</span>}
                                     {c.state === 'rejected' && <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-red-300"><X className="w-3 h-3" /> Taken</span>}
                                     {c.state === 'contending' && <span className="text-[9px] font-black uppercase tracking-wider text-amber-300">Waiting…</span>}
                                     {c.state === 'idle' && <span className="text-[9px] font-black uppercase tracking-wider text-white/30">Ready</span>}
@@ -196,7 +196,7 @@ export function BookingRaceDemo() {
                                     key={i}
                                     initial={{ opacity: 0, x: -6 }}
                                     animate={{ opacity: 1, x: 0 }}
-                                    className={l.kind === 'win' ? 'text-emerald-400' : l.kind === 'lose' ? 'text-red-400/80' : 'text-white/60'}
+                                    className={l.kind === 'win' ? 'text-violet-400' : l.kind === 'lose' ? 'text-red-400/80' : 'text-white/60'}
                                 >
                                     <span className="text-white/30">client_{l.client} › </span>
                                     {l.text}
@@ -206,7 +206,7 @@ export function BookingRaceDemo() {
                     </div>
 
                     <div className="flex items-center gap-2 mt-4">
-                        <span className={`h-2 w-2 rounded-full ${confirmedCount === 1 ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]' : 'bg-white/20'}`} />
+                        <span className={`h-2 w-2 rounded-full ${confirmedCount === 1 ? 'bg-violet-500 shadow-[0_0_10px_rgba(124,58,237,0.8)]' : 'bg-white/20'}`} />
                         <span className="text-[10px] font-mono text-gray-500">
                             invariant: exactly {confirmedCount} of {N} committed · oversell impossible
                         </span>
