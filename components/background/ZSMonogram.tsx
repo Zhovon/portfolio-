@@ -2,6 +2,10 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
+
+// Real WebGL logo for the preloader lock-in (client-only).
+const BrandLogo3D = dynamic(() => import('@/components/three/BrandLogo3D'), { ssr: false })
 
 /**
  * Z/S monogram — a 3D flip transitioning between "Z" (Zhovon) and "S" (Systems),
@@ -93,7 +97,7 @@ export function ZSPreloader() {
         if (sessionStorage.getItem('zs_preloaded') === '1') return
         setShow(true)
         sessionStorage.setItem('zs_preloaded', '1')
-        const id = setTimeout(() => setShow(false), 1050)
+        const id = setTimeout(() => setShow(false), 1600)
         return () => clearTimeout(id)
     }, [reduce])
 
@@ -112,9 +116,9 @@ export function ZSPreloader() {
                         transition={{ duration: 0.4, ease: 'easeOut' }}
                         className="flex flex-col items-center gap-4"
                     >
-                        <div className="relative">
-                            <div className="absolute inset-[-16px] rounded-full bg-violet-500/20 blur-2xl" />
-                            <ZSMonogram size={72} />
+                        <div className="relative h-32 w-32">
+                            <div className="absolute inset-[-10%] rounded-full bg-violet-500/20 blur-2xl" />
+                            <BrandLogo3D className="absolute inset-0" />
                         </div>
                         <div className="h-px w-24 overflow-hidden bg-white/10">
                             <motion.div

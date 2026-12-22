@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
                         alignItems: 'flex-start',
                         justifyContent: 'center',
                         backgroundColor: '#0a0a0a',
-                        backgroundImage: 'radial-gradient(circle at 25px 25px, #10b981 2%, transparent 0%), radial-gradient(circle at 75px 75px, #10b981 2%, transparent 0%)',
+                        backgroundImage: 'radial-gradient(circle at 25px 25px, #7c3aed 2%, transparent 0%), radial-gradient(circle at 75px 75px, #7c3aed 2%, transparent 0%)',
                         backgroundSize: '100px 100px',
                         padding: '80px',
                         fontFamily: 'Inter, sans-serif'
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
                     <div style={{ 
                         display: 'flex',
                         alignItems: 'center',
-                        color: '#10b981', 
+                        color: '#7c3aed', 
                         fontSize: 32, 
                         letterSpacing: '0.2em',
                         textTransform: 'uppercase',
@@ -75,7 +75,7 @@ export async function GET(req: NextRequest) {
                         right: 80,
                         width: 80,
                         height: 80,
-                        backgroundColor: '#10b981',
+                        backgroundColor: '#7c3aed',
                         borderRadius: '50%'
                     }}></div>
                 </div>

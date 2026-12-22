@@ -17,6 +17,9 @@ import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
 import { SystemArchitecture } from '@/components/live/SystemArchitecture'
 import { ZSMonogram, ZSPreloader } from '@/components/background/ZSMonogram'
 import { BookingRaceDemo } from '@/components/live/BookingRaceDemo'
+import dynamic from 'next/dynamic'
+
+const ScrollThread = dynamic(() => import('@/components/three/ScrollThread'), { ssr: false })
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -98,6 +101,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
     return (
         <main className="relative w-full">
             <ZSPreloader />
+            <ScrollThread />
             <nav className="fixed top-0 left-0 right-0 z-[100] p-4 sm:p-6 lg:p-10 pointer-events-none">
                 <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pointer-events-auto">
