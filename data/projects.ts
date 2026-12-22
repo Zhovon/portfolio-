@@ -31,6 +31,8 @@ export interface Project {
     results?: string[]
     technologies: string[] // Used in CaseStudyClient as string[]
     architectureSpec?: ArchitectureSpec
+    // The single hard engineering fact that proves this wasn't a template job.
+    engineeringProofPoint?: string
 }
 
 export const FALLBACK_PROJECTS: Project[] = [
@@ -64,7 +66,8 @@ export const FALLBACK_PROJECTS: Project[] = [
             cachingCdn: 'Render Edge Caching + Redis cache for tenant session states',
             databaseIngestion: 'PostgreSQL with connection pooling (PgBouncer) & transactional commit locks',
             securityAuth: 'JWT HTTP-only cookies, Bcrypt password hashing & RBAC tier verification'
-        }
+        },
+        engineeringProofPoint: 'Order lifecycle transitions commit under PostgreSQL row-level locks (SELECT … FOR UPDATE), so two operators advancing the same order never corrupt its stage — transactional integrity, not optimistic hope.'
     },
     {
         id: 'repo-7',
@@ -97,7 +100,8 @@ export const FALLBACK_PROJECTS: Project[] = [
             cachingCdn: 'Service Worker Cache API (Stale-While-Revalidate) + Zero-network fallback',
             databaseIngestion: 'Client-side IndexedDB with async schema migrations & solar mathematical computations',
             securityAuth: 'Zero-tracking architecture, localized cryptographic storage & CSP strict sandboxing'
-        }
+        },
+        engineeringProofPoint: 'A cache-first Service Worker + IndexedDB layer gives the app a hard zero-network runtime: prayer times, counters and the AI loop all resolve with the radio off and the server unreachable.'
     },
     {
         id: 'fallback-1',
@@ -128,7 +132,8 @@ export const FALLBACK_PROJECTS: Project[] = [
             cachingCdn: 'Upstash Redis sliding-window distributed token buckets & nonce deduplication',
             databaseIngestion: 'PostgreSQL schema-per-tenant isolation with read-replicas',
             securityAuth: 'Ed25519 asymmetric signature validation + SHA-256 HMAC payload verification'
-        }
+        },
+        engineeringProofPoint: 'Every license handshake is verified by Ed25519 signatures with Redis-backed nonce deduplication — replayed or tampered tokens are rejected at the edge in under 12ms, with zero raw secrets leaving the gateway.'
     },
     {
         id: 'fallback-2',
@@ -159,7 +164,8 @@ export const FALLBACK_PROJECTS: Project[] = [
             cachingCdn: 'WebSocket binary streaming buffer + Cloudflare Edge CDN for static assets',
             databaseIngestion: 'Time-series telemetry ingestion queue with sub-25ms bucket aggregations',
             securityAuth: 'WSS token handshake with signed ephemeral access tokens'
-        }
+        },
+        engineeringProofPoint: 'Binary WebSocket packets are decoded in a Web Worker into typed Float32Array buffers feeding instanced WebGL meshes — 100k+ live points hold a steady 60fps because the main thread never touches the parse path.'
     },
     {
         id: 'fallback-3',
@@ -190,7 +196,8 @@ export const FALLBACK_PROJECTS: Project[] = [
             cachingCdn: 'Redis distributed L2 cache with tag-based cache invalidation',
             databaseIngestion: 'PostgreSQL multi-schema partitions with Prisma ORM & two-phase commit locks',
             securityAuth: 'Granular Role-Based Access Control (RBAC), OAuth 2.0 & Immutable SQL audit logs'
-        }
+        },
+        engineeringProofPoint: 'Two-phase commit locks serialize concurrent procurement writes, so peak-hour ordering spikes cannot double-book inventory — 50,000+ audited batches closed with zero financial discrepancies.'
     },
     {
         id: 'repo-4',

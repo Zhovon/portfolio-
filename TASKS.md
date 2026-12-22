@@ -56,11 +56,13 @@ Interactive version of the blueprint's Figure 1.
 - [x] Browser-verified: caught mid-flip showing the "S" face in the nav; no layout shift.
 **Done when:** monogram animates smoothly, degrades cleanly, build green. ✅
 
-## Task 5 — Case studies reframed as "Engineering Proof Points"  ⬜
-- [ ] Rewrite the strongest 3–5 entries in `data/projects.ts` using the blueprint's framing:
-      Capability / Deliverable / **Engineering Proof Point** (the hard technical fact).
-- [ ] Ensure case-study page (`projects/[slug]`) renders the proof-point field.
-**Done when:** top case studies read engineer-grade, pages render, build green.
+## Task 5 — Case studies reframed as "Engineering Proof Points"  ✅
+- [x] Added `engineeringProofPoint?: string` to the `Project` interface.
+- [x] Authored proof points for the 5 strongest entries (tailor-saas, rukaya-ai,
+      project-nebula, void-analytics, core-protocol) — each a single hard technical fact.
+- [x] Case-study hero (`projects/[slug]`) renders it as a dedicated emerald callout.
+- [x] Browser-verified on project-nebula: callout renders with correct copy.
+**Done when:** top case studies read engineer-grade, pages render, build green. ✅
 
 ## Task 6 — Booking "no double-booking" demo  ⬜
 - [ ] Small client-side demo visualizing `SELECT ... FOR UPDATE` row-locking: N concurrent

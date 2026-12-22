@@ -146,6 +146,19 @@ export function CaseStudyClient({ project, nextProject }: { project: Project; ne
                     <p className="text-sm sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed mb-8">
                         {project.description}
                     </p>
+                    {project.engineeringProofPoint && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3, duration: 0.6 }}
+                            className="max-w-2xl mx-auto mb-10 text-left glass-panel rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] p-4 sm:p-5"
+                        >
+                            <p className="text-[9px] font-black uppercase tracking-[0.4em] text-emerald-400 mb-2">Engineering Proof Point</p>
+                            <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-mono">
+                                {project.engineeringProofPoint}
+                            </p>
+                        </motion.div>
+                    )}
                     <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest animate-bounce">
                         <span>Scroll To Explore Case Study</span>
                         <span>↓</span>
