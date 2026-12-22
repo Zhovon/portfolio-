@@ -97,17 +97,36 @@ Authenticity: the lock_engine is genuinely compiled Rust, not just TS.
 
 ### Tasks 1–8 complete. Not pushed (testing on localhost per user).
 
-## Task 9 — Real WebGL 3D hero (your face in 3D)  ⬜
-Blueprint called for a 3D avatar / WebGL face element; it was missing from the portfolio.
-Three.js + @react-three/fiber + drei are already installed.
-- [ ] `components/live/HeroFace3D.tsx` — r3f Canvas, photo (`rashed-avatar.png`) on a 3D card.
-- [ ] Cursor-driven tilt + gentle idle float + depth; genuine WebGL, not CSS.
-- [ ] Mount inside the existing hero photo card (keep glow, border, name tag, badges).
-- [ ] SSR-safe (dynamic import, ssr:false) with the flat <Image> as the loading fallback.
-- [ ] Reduced-motion: static card, no tilt/float.
-**Done when:** 3D card renders + tilts, no WebGL console errors, build green.
+# Round 2 — Brand-true 3D + purple/blue retheme (plan: whimsical-wishing-codd.md)
+Superseded the earlier "3D face" idea: user clarified the **logo** is the moving 3D element,
+brand is **purple/blue**, and the face photo is **reference-only** (not on the site).
+
+## Phase A — Purple/blue retheme  ✅
+- [x] Swapped emerald/teal → violet/blue across app + components (~237 occurrences, 20 files);
+      glow `rgba(16,185,129)` → `rgba(124,58,237)`. Brand tokens already existed in globals.css.
+
+## Phase B — True 3D Z brand logo  ✅
+- [x] `components/three/BrandLogo3D.tsx` — extruded, beveled Z (Three.js), purple/blue metallic,
+      rim-lit, continuously rotating. Replaced the hero photo panel. Lazy ssr:false + flat-Z
+      fallback; reduced-motion = static pose. Browser-verified rotating, zero WebGL errors.
+
+## Phase C — 3D WebGL preloader  ✅
+- [x] `ZSPreloader` now renders the real 3D logo as a lock-in (once/session, 1.6s, reduced-motion skip).
+
+## Phase D — OpenClaw scroll thread  ✅
+- [x] `components/three/ScrollThread.tsx` — scroll-linked 3D spline + travelling marker, behind
+      content (md+), reduced-motion disabled. Mounted in HomeClient. Browser-verified visible.
+
+## Phase E — OG image + icon fix  ✅
+- [x] Metadata now points to the dynamic `/api/og` (proper 1200×630) instead of the byte-identical
+      square `og-image.jpg`; OG card rethemed emerald → brand purple. Verified `image/png` 1200×630.
+
+## Phase F — Verify + ship  ✅
+- [x] Browser-verified each element; both WebGL canvases run clean. Lint 0 errors; build green.
+- [x] Not pushed (localhost testing per user).
 
 ---
 
 ### Progress log
-- _(append one line per task as completed)_
+- Round 1 (Tasks 1–8): copy, lock lab, architecture, monogram, proof points, booking, wasm, polish.
+- Round 2 (Phases A–F): purple/blue retheme + real 3D logo, preloader, scroll thread, OG fix.
