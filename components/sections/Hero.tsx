@@ -1,10 +1,16 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
-import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
+
+// Live 3D wireframe head — client-only WebGL.
+const AvatarHead3D = dynamic(() => import('@/components/three/AvatarHead3D'), {
+    ssr: false,
+    loading: () => <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_65%)]" />,
+})
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -14,7 +20,6 @@ const floatTransition = (duration: number, delay = 0): Transition => ({
 })
 
 export function Hero() {
-    const reduced = useReducedMotion()
     return (
         <section id="hero" className="relative min-h-screen flex items-center overflow-x-hidden">
 
@@ -129,34 +134,15 @@ export function Hero() {
                         {/* Rotating gradient border */}
                         <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* Avatar scan card — wireframe systems-architecture head */}
+                        {/* Live 3D wireframe compute avatar */}
                         <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#04060a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.2)]">
                             <div className="aspect-[3/4] relative">
-                                <Image
-                                    src="/images/hero-avatar.jpg"
-                                    alt="Zhovon Systems Architecture — wireframe compute avatar"
-                                    fill
-                                    priority
-                                    className="object-cover"
-                                    style={{ objectPosition: '26% 42%' }}
-                                    sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 440px"
-                                />
-
-                                {/* Scan line sweeping the avatar */}
-                                {!reduced && (
-                                    <motion.div
-                                        aria-hidden
-                                        className="absolute left-0 right-0 h-16 bg-gradient-to-b from-transparent via-cyan-400/25 to-transparent"
-                                        initial={{ top: '-10%' }}
-                                        animate={{ top: ['-10%', '110%'] }}
-                                        transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                                    >
-                                        <div className="absolute inset-x-0 top-1/2 h-px bg-cyan-300/70 shadow-[0_0_14px_rgba(103,232,249,0.7)]" />
-                                    </motion.div>
-                                )}
+                                <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,12,22,0.6),rgba(2,3,6,0.9))]" />
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.18),transparent_60%)]" />
+                                <AvatarHead3D className="absolute inset-0" />
 
                                 {/* Readability + brand tag */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
                                     <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
                                         <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems</p>

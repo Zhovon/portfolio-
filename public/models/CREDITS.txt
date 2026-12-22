@@ -1,0 +1,5 @@
+head.glb — 3D head mesh
+Source: three.js examples (LeePerrySmith)
+Author: Lee Perry-Smith / Infinite-Realities (https://ir-ltd.net)
+License: CC-BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+Used as the Zhovon "compute avatar" (rendered as a wireframe) in the hero.
