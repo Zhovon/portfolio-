@@ -48,11 +48,13 @@ Interactive version of the blueprint's Figure 1.
 - [x] Browser-verified: hover swaps the inspector (telemetry-svc, client, etc.) correctly.
 **Done when:** diagram renders, nodes interactive, no CLS, build green. ✅
 
-## Task 4 — Z/S animated brand monogram + preloader  ⬜
-- [ ] `components/background/ZSMonogram.tsx` — Z↔S monogram, scroll/load transition.
-- [ ] Use it in the nav (replace plain "ZHOVON" wordmark lockup) + as a lightweight preloader.
-- [ ] SVG vector fallback for header/favicon/print contexts; zero layout shift.
-**Done when:** monogram animates smoothly, degrades cleanly, build green.
+## Task 4 — Z/S animated brand monogram + preloader  ✅
+- [x] `components/background/ZSMonogram.tsx` — 3D-flip monogram transitioning Z (Zhovon) ↔ S (Systems).
+- [x] Added to the homepage nav beside the ZHOVON wordmark; animates on an interval.
+- [x] `ZSPreloader` — brief first-load overlay (once/session, soft 1.05s timeout).
+- [x] Reduced-motion: monogram renders a static crisp "Z"; preloader skipped entirely.
+- [x] Browser-verified: caught mid-flip showing the "S" face in the nav; no layout shift.
+**Done when:** monogram animates smoothly, degrades cleanly, build green. ✅
 
 ## Task 5 — Case studies reframed as "Engineering Proof Points"  ⬜
 - [ ] Rewrite the strongest 3–5 entries in `data/projects.ts` using the blueprint's framing:

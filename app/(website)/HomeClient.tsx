@@ -15,6 +15,7 @@ import { Project } from '@/data/projects'
 import { About } from '@/components/sections/About'
 import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
 import { SystemArchitecture } from '@/components/live/SystemArchitecture'
+import { ZSMonogram, ZSPreloader } from '@/components/background/ZSMonogram'
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -95,10 +96,14 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
 
     return (
         <main className="relative w-full">
+            <ZSPreloader />
             <nav className="fixed top-0 left-0 right-0 z-[100] p-4 sm:p-6 lg:p-10 pointer-events-none">
                 <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pointer-events-auto">
-                        <Link href="/" className="mix-blend-difference text-lg sm:text-xl font-black tracking-tighter text-white">ZHOVON</Link>
+                        <Link href="/" className="group flex items-center gap-2">
+                            <ZSMonogram size={30} />
+                            <span className="text-lg sm:text-xl font-black tracking-tighter text-white">ZHOVON</span>
+                        </Link>
                     </motion.div>
                     <div className="flex items-center gap-2 sm:gap-4 pointer-events-auto ml-auto sm:ml-0">
                         <Link href="/portfolio" className="glass-panel px-3 sm:px-6 py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-widest text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10 hover:border-emerald-500/70 transition-all flex items-center gap-2">
