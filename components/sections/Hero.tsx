@@ -3,8 +3,14 @@
 import { motion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
-import { InteractiveFaceCard } from '@/components/live/InteractiveFaceCard'
+
+// Interactive 3D point-cloud hologram of the portrait — client-only WebGL.
+const FaceHologram = dynamic(() => import('@/components/three/FaceHologram'), {
+    ssr: false,
+    loading: () => <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_65%)]" />,
+})
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -128,8 +134,20 @@ export function Hero() {
                         {/* Rotating gradient border */}
                         <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* Interactive holographic face card — tilts to cursor */}
-                        <InteractiveFaceCard />
+                        {/* Interactive 3D point-cloud hologram of the portrait */}
+                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#03040a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.22)]">
+                            <div className="aspect-[3/4] relative">
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(37,99,235,0.16),transparent_62%)]" />
+                                <FaceHologram className="absolute inset-0" />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
+                                    <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
+                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems · live scan</p>
+                                        <p className="text-white font-black text-xs sm:text-sm tracking-tight">Shahadat Hossain</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         {/* ── Floating badges (hidden on mobile, shown sm+) ── */}
 
