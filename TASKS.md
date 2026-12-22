@@ -39,13 +39,14 @@ The single most impressive element from the blueprint. Pure client-side TS/React
       exclusive writer + writer-fairness (reader_4 waits behind writer_3). Zero race violations.
 **Done when:** widget is interactive, correct, 60fps, mobile-safe, build green. ✅
 
-## Task 3 — Live Systems Architecture diagram  ⬜
+## Task 3 — Live Systems Architecture diagram  ✅
 Interactive version of the blueprint's Figure 1.
-- [ ] New `components/live/SystemArchitecture.tsx` — client → Caddy → services → PG/Redis.
-- [ ] Hover/tap a node to reveal its contract/responsibility (data from an array, not prose).
-- [ ] Subtle animated request-flow pulses along edges (respect reduced-motion).
-- [ ] Add as homepage section near "core."
-**Done when:** diagram renders, nodes interactive, no CLS, build green.
+- [x] New `components/live/SystemArchitecture.tsx` — client → Caddy → 6 Go services → PG/Redis.
+- [x] Hover/tap a node → inspector reveals its responsibility + enforced contract (array-driven).
+- [x] Animated request-flow pulse dots along edges; disabled under reduced-motion.
+- [x] Added as homepage section (`#architecture`) just before the Lock Lab.
+- [x] Browser-verified: hover swaps the inspector (telemetry-svc, client, etc.) correctly.
+**Done when:** diagram renders, nodes interactive, no CLS, build green. ✅
 
 ## Task 4 — Z/S animated brand monogram + preloader  ⬜
 - [ ] `components/background/ZSMonogram.tsx` — Z↔S monogram, scroll/load transition.

@@ -14,6 +14,7 @@ import { Project } from '@/data/projects'
 
 import { About } from '@/components/sections/About'
 import { ConcurrencyLockLab } from '@/components/live/ConcurrencyLockLab'
+import { SystemArchitecture } from '@/components/live/SystemArchitecture'
 
 function BrandLogo({ icon: Icon, label, accentClass, compact = false }: { icon: IconType; label: string; accentClass: string; compact?: boolean }) {
     return (
@@ -340,6 +341,8 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                     </div>
                 </div>
             </section>
+
+            <SystemArchitecture />
 
             <ConcurrencyLockLab />
 
