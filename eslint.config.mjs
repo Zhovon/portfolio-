@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "portfolio-/**",
     "scripts/**",
+    // Generated wasm-bindgen glue + crate build output.
+    "lib/wasm/wasm_core.js",
+    "packages/wasm-core/pkg/**",
   ]),
   {
     rules: {

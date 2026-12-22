@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Lock, Play, Pause, RotateCcw, Plus } from 'lucide-react'
+import { Lock, Play, Pause, RotateCcw, Plus, Cpu } from 'lucide-react'
+import type * as LockEngine from '@/lib/wasm/lockEngine'
 
 /**
  * Concurrency-Lock Lab
@@ -120,7 +121,40 @@ export function ConcurrencyLockLab() {
     const [reduced, setReduced] = useState(false)
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-    const { workers: scheduled, maxTick } = useMemo(() => simulate(workers, mode), [workers, mode])
+    // Optional compiled engine: the real Rust/Wasm lock_engine, loaded on demand.
+    const [engine, setEngine] = useState<'js' | 'wasm'>('js')
+    const [wasmReady, setWasmReady] = useState(false)
+    const [wasmLabel, setWasmLabel] = useState<string | null>(null)
+    const wasmRef = useRef<typeof LockEngine | null>(null)
+
+    const { workers: scheduled, maxTick } = useMemo(() => {
+        if (engine === 'wasm' && wasmReady && wasmRef.current) {
+            try {
+                return wasmRef.current.simulateWasm(workers, mode)
+            } catch {
+                return simulate(workers, mode)
+            }
+        }
+        return simulate(workers, mode)
+    }, [workers, mode, engine, wasmReady])
+
+    const toggleEngine = async () => {
+        if (engine === 'wasm') {
+            setEngine('js')
+            return
+        }
+        try {
+            const mod = wasmRef.current ?? (await import('@/lib/wasm/lockEngine'))
+            wasmRef.current = mod
+            await mod.loadLockEngine()
+            setWasmLabel(mod.engineId())
+            setWasmReady(true)
+            setEngine('wasm')
+        } catch {
+            setEngine('js')
+            setWasmReady(false)
+        }
+    }
 
     useEffect(() => {
         const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -269,7 +303,19 @@ export function ConcurrencyLockLab() {
                                     <Plus className="w-3 h-3" /> Inject request
                                 </button>
                             )}
-                            <span className="text-[10px] font-mono text-gray-500 ml-auto">
+                            <button
+                                onClick={toggleEngine}
+                                title={wasmLabel ?? 'Load the compiled Rust/Wasm lock_engine'}
+                                className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-full border text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all ${
+                                    engine === 'wasm'
+                                        ? 'border-purple-500/50 bg-purple-500/10 text-purple-300'
+                                        : 'border-white/10 text-white/50 hover:text-white/80 hover:border-white/25'
+                                }`}
+                            >
+                                <Cpu className="w-3 h-3" />
+                                engine: {engine === 'wasm' ? 'wasm' : 'js'}
+                            </button>
+                            <span className="text-[10px] font-mono text-gray-500">
                                 t = {String(Math.min(revealed, maxTick)).padStart(2, '0')} / {String(maxTick).padStart(2, '0')}
                             </span>
                         </div>
@@ -347,7 +393,7 @@ export function ConcurrencyLockLab() {
                         {mode === 'ttl' && <Legend swatch="bg-red-500/70" label="Lease expiry" />}
                         <Legend swatch="bg-white/[0.04]" label="Released" />
                         <span className="text-[9px] font-mono text-gray-600 ml-auto">
-                            invariant: ≤ 1 exclusive holder · no race
+                            {engine === 'wasm' && wasmLabel ? `${wasmLabel} · no race` : 'invariant: ≤ 1 exclusive holder · no race'}
                         </span>
                     </div>
                 </div>

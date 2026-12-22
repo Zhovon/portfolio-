@@ -72,11 +72,16 @@ Interactive version of the blueprint's Figure 1.
 - [x] Browser-verified: fired 5 → exactly one COMMIT (client_4), four ROLLBACK. Oversell impossible.
 **Done when:** demo deterministic + clear, build green. ✅
 
-## Task 7 — (Stretch) One real Rust/Wasm module  ⬜
-Only if Tasks 1–6 land with time to spare. Authenticity, not necessity.
-- [ ] `packages/wasm-core` crate exposing the lock-engine step function via `wasm-pack`.
-- [ ] Wire it into the Concurrency-Lock Lab behind a feature flag; JS fallback stays default.
-**Done when:** wasm loads cleanly OR is cleanly deferred; build green either way.
+## Task 7 — One real Rust/Wasm module  ✅
+Authenticity: the lock_engine is genuinely compiled Rust, not just TS.
+- [x] `packages/wasm-core` Rust crate — tick-based scheduler (mutex/rwlock/ttl) + `engine_id()`.
+- [x] Built with `wasm-pack --target web`; artifacts committed to `lib/wasm/` (glue + .wasm).
+      Vercel needs NO Rust — it imports the prebuilt package. `target/`+`pkg/` gitignored.
+- [x] Wired into the Lab behind an "engine: js / wasm" toggle; JS is default + fallback on error.
+- [x] Footer shows the live engine id (`lock_engine/rust-wasm/0.1.0`) when Wasm is active.
+- [x] Browser-verified on a FRESH dev server: toggles to WASM, computes identical correct
+      schedule, zero console errors. (Earlier errors were a stale pre-existing dev server.)
+**Done when:** wasm loads cleanly OR is cleanly deferred; build green either way. ✅
 
 ## Task 8 — Polish, perf, and ship  ⬜
 - [ ] Reduced-motion audit across new set-pieces.
