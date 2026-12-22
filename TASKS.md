@@ -64,11 +64,13 @@ Interactive version of the blueprint's Figure 1.
 - [x] Browser-verified on project-nebula: callout renders with correct copy.
 **Done when:** top case studies read engineer-grade, pages render, build green. ✅
 
-## Task 6 — Booking "no double-booking" demo  ⬜
-- [ ] Small client-side demo visualizing `SELECT ... FOR UPDATE` row-locking: N concurrent
-      booking attempts on one slot → exactly one winner, rest rejected, shown live.
-- [ ] Ties the blueprint's real booking-engine claim to something a visitor can *see*.
-**Done when:** demo deterministic + clear, build green.
+## Task 6 — Booking "no double-booking" demo  ✅
+- [x] `components/live/BookingRaceDemo.tsx` — 5 buyers race one slot; row-lock serializes them.
+- [x] Live client cards (Booked/Taken) + a transaction log showing BEGIN/SELECT…FOR UPDATE/
+      COMMIT vs ROLLBACK; random winner each replay; invariant readout.
+- [x] Reduced-motion resolves instantly. Wired into homepage (`#booking-race`) after the Lock Lab.
+- [x] Browser-verified: fired 5 → exactly one COMMIT (client_4), four ROLLBACK. Oversell impossible.
+**Done when:** demo deterministic + clear, build green. ✅
 
 ## Task 7 — (Stretch) One real Rust/Wasm module  ⬜
 Only if Tasks 1–6 land with time to spare. Authenticity, not necessity.
