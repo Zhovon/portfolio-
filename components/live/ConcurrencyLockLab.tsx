@@ -45,7 +45,6 @@ function simulate(input: Worker[], mode: Mode): { workers: Worker[]; maxTick: nu
     for (let t = 0; t <= LIMIT; t++) {
         // Who is still holding at tick t? (end is the exclusive release tick)
         const active = workers.filter((w) => w.start !== undefined && w.end !== undefined && w.start <= t && t < (w.end as number))
-        const activeHasWriter = active.some((w) => w.kind === 'write')
 
         // Candidates: arrived, not yet started — served in strict FIFO (arrival, then id).
         const candidates = workers
