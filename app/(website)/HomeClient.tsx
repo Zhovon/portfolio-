@@ -131,10 +131,10 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                         transition={{ duration: 1, ease: "circOut" }}
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 sm:mb-10 tracking-tighter"
                     >
-                        MOVING AT THE VELOCITY OF <span className="text-emerald-500">INNOVATION.</span>
+                        I DON&apos;T WRAP SCRIPTS. I ENGINEER <span className="text-emerald-500">SYSTEMS.</span>
                     </motion.h2>
                     <p className="text-gray-400 text-base sm:text-xl font-medium leading-relaxed">
-                        I don"t just build websites. I engineer digital engines that drive growth, speed, and interstellar user experiences. WordPress was the launchpad. Next.js is the rocket.
+                        Every capability I ship — messaging automation, lead generation, custom CRM, in-house booking — runs as a first-party, observable module behind strongly-typed contracts. Memory-safe boundaries, not third-party glue. WordPress was the launchpad; compiled, self-hosted infrastructure is the destination.
                     </p>
                 </div>
             </section>
@@ -323,7 +323,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                             <Cpu className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-emerald-500 mb-4 sm:mb-6 group-hover:rotate-12 transition-transform" />
                             <div>
                                 <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-3 sm:mb-4 italic">Next-Gen Stack</h3>
-                                <p className="text-gray-500 text-sm sm:text-base lg:text-lg">Next.js 15, React 19, TypeScript, Payload 3, and Tailwind 4. The bleeding edge of SaaS development.</p>
+                                <p className="text-gray-500 text-sm sm:text-base lg:text-lg">Next.js 16, React 19, TypeScript, and Tailwind 4 on the frontend — compiled, memory-safe boundaries for the compute-heavy paths. The bleeding edge, held to an engineering standard.</p>
                             </div>
                         </motion.div>
                         <motion.div

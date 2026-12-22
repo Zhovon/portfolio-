@@ -18,15 +18,15 @@ Work top-to-bottom. Each task is independently shippable (build stays green). Ch
 
 ---
 
-## Task 1 — Positioning & copy pass  ⬜
+## Task 1 — Positioning & copy pass  ✅
 Reframe the narrative from "web developer" to "systems/infrastructure engineer."
-- [ ] Fix velocity section copy in `HomeClient.tsx` (typo `I don"t` → `I don't`; tighten message).
-- [ ] Reframe the "velocity" manifesto toward: first-party systems, memory-safe boundaries,
+- [x] Fix velocity section copy in `HomeClient.tsx` (typo `I don"t` → `I don't`; tighten message).
+- [x] Reframe the "velocity" manifesto toward: first-party systems, memory-safe boundaries,
       observable modules, strongly-typed contracts — in Zhovon's voice, not buzzword soup.
-- [ ] Fix the "Next-Gen Stack" card: it says "Next.js 15" — we're on **Next.js 16 / React 19**.
-- [ ] Add a one-line "Engineering Proof Point" tagline under the hero headline.
-- [ ] Nav label pass if needed (keep "Contact Protocol" vibe — it fits).
-**Done when:** copy reads senior, no typos, versions correct, build green.
+- [x] Fix the "Next-Gen Stack" card: it said "Next.js 15" — now **Next.js 16 / React 19**.
+- [x] Add a one-line "Engineering Proof Point" tagline under the hero headline.
+- [~] Nav labels left as-is ("Contact Protocol" already fits the voice).
+**Done when:** copy reads senior, no typos, versions correct, build green. ✅
 
 ## Task 2 — Concurrency-Lock Lab (flagship interactive widget)  ⬜
 The single most impressive element from the blueprint. Pure client-side TS/React.

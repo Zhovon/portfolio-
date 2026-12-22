@@ -53,6 +53,10 @@ export function Hero() {
                                 <span className="block text-[17vw] sm:text-[13vw] lg:text-[8vw] xl:text-[7rem]">FUTURE</span>
                                 <span className="block text-[17vw] sm:text-[13vw] lg:text-[8vw] xl:text-[7rem] bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent italic">BUILT.</span>
                             </h1>
+                            <p className="flex items-center gap-2 justify-center lg:justify-start text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-emerald-400/80">
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+                                First-party systems · memory-safe boundaries · HTTP/3
+                            </p>
                         </motion.div>
 
                         {/* Name + title */}
