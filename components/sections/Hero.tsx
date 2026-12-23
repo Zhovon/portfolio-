@@ -3,14 +3,8 @@
 import { motion } from 'framer-motion'
 import type { Transition } from 'framer-motion'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
+import Image from 'next/image'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
-
-// Interactive 3D point-cloud hologram of the portrait — client-only WebGL.
-const FaceHologram = dynamic(() => import('@/components/three/FaceHologram'), {
-    ssr: false,
-    loading: () => <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.15),transparent_65%)]" />,
-})
 
 const floatTransition = (duration: number, delay = 0): Transition => ({
     duration,
@@ -134,15 +128,30 @@ export function Hero() {
                         {/* Rotating gradient border */}
                         <div className="absolute inset-0 rounded-[2rem] sm:rounded-[2.5rem] p-[2px] bg-gradient-to-br from-violet-500 via-blue-400 to-cyan-500 opacity-60 animate-spin-slow" />
 
-                        {/* Interactive 3D point-cloud hologram of the portrait */}
-                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#03040a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.22)]">
+                        {/* Clean portrait with a subtle holographic frame */}
+                        <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#06060a] border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,99,235,0.18)]">
                             <div className="aspect-[3/4] relative">
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(37,99,235,0.16),transparent_62%)]" />
-                                <FaceHologram className="absolute inset-0" />
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                                <Image
+                                    src="/images/rashed-avatar.png"
+                                    alt="Shahadat Hossain — SaaS Architect"
+                                    fill
+                                    priority
+                                    className="object-cover object-top"
+                                    sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 440px"
+                                />
+                                {/* subtle cool holographic grade */}
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-violet-500/15 mix-blend-screen" />
+                                {/* corner brackets */}
+                                <div className="pointer-events-none absolute inset-3 sm:inset-4">
+                                    <span className="absolute top-0 left-0 h-5 w-5 border-l-2 border-t-2 border-cyan-400/50" />
+                                    <span className="absolute top-0 right-0 h-5 w-5 border-r-2 border-t-2 border-cyan-400/50" />
+                                    <span className="absolute bottom-0 left-0 h-5 w-5 border-l-2 border-b-2 border-cyan-400/50" />
+                                    <span className="absolute bottom-0 right-0 h-5 w-5 border-r-2 border-b-2 border-cyan-400/50" />
+                                </div>
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-5">
                                     <div className="glass-panel rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border-white/10">
-                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems · live scan</p>
+                                        <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.4em] text-blue-400 mb-0.5">Zhovon Systems</p>
                                         <p className="text-white font-black text-xs sm:text-sm tracking-tight">Shahadat Hossain</p>
                                     </div>
                                 </div>
