@@ -3,7 +3,6 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { Rocket, Zap, Layers, Cpu, Command, ArrowDownRight } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
 import type { IconType } from 'react-icons'
 import { SiHtml5, SiNextdotjs, SiShopify, SiWordpress, SiReact, SiTypescript, SiPayloadcms, SiHubspot, SiWebflow } from 'react-icons/si'
 import { Hero } from '@/components/sections/Hero'
@@ -72,35 +71,6 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
     const voidY2 = useTransform(scrollYProgress, [0.3, 0.7], [100, -100])
     const voidScale3 = useTransform(scrollYProgress, [0.8, 1], [0.8, 1])
     const voidOpacity3 = useTransform(scrollYProgress, [0.85, 1], [0, 1])
-    const pricingStripRef = useRef<HTMLDivElement | null>(null)
-
-    useEffect(() => {
-        const strip = pricingStripRef.current
-        if (!strip) return
-
-        const handleWheel = (event: WheelEvent) => {
-            if (window.innerWidth < 768) return
-
-            const maxScrollLeft = strip.scrollWidth - strip.clientWidth
-            if (maxScrollLeft <= 0) return
-
-            const goingRight = event.deltaY > 0
-            const goingLeft = event.deltaY < 0
-            const canScrollRight = strip.scrollLeft < maxScrollLeft
-            const canScrollLeft = strip.scrollLeft > 0
-
-            if ((goingRight && canScrollRight) || (goingLeft && canScrollLeft)) {
-                event.preventDefault()
-                strip.scrollLeft += event.deltaY
-            }
-        }
-
-        strip.addEventListener('wheel', handleWheel, { passive: false })
-
-        return () => {
-            strip.removeEventListener('wheel', handleWheel)
-        }
-    }, [])
 
     return (
         <main className="relative w-full">
@@ -376,7 +346,7 @@ export default function HomeClient({ initialProjects }: { initialProjects: Proje
                         </p>
                     </div>
 
-                    <div ref={pricingStripRef} className="overflow-x-auto pb-4 -mx-4 sm:-mx-6 lg:-mx-20 px-4 sm:px-6 lg:px-20 snap-x snap-mandatory touch-pan-x">
+                    <div className="overflow-x-auto pb-4 -mx-4 sm:-mx-6 lg:-mx-20 px-4 sm:px-6 lg:px-20 snap-x snap-mandatory touch-pan-x">
                         <div className="flex flex-row gap-4 sm:gap-6 min-w-max">
                         {[
                             {
