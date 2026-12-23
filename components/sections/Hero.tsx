@@ -6,8 +6,8 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { ChevronRight, Code2, Zap, Globe, ArrowUpRight } from 'lucide-react'
 
-// Lusion-style particle portrait — client-only WebGL.
-const FaceHologram = dynamic(() => import('@/components/three/FaceHologram'), {
+// Real orbitable 3D bust (generated from the portrait) — client-only WebGL.
+const FaceMesh3D = dynamic(() => import('@/components/three/FaceMesh3D'), {
     ssr: false,
     loading: () => <div className="absolute inset-0" />,
 })
@@ -137,7 +137,7 @@ export function Hero() {
                         {/* Lusion-style particle portrait with HUD framing */}
                         <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-black border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.8),0_0_50px_rgba(37,99,235,0.14)]">
                             <div className="aspect-[3/4] relative">
-                                <FaceHologram className="absolute inset-0" />
+                                <FaceMesh3D className="absolute inset-0" />
 
                                 {/* HUD overlay */}
                                 <div className="pointer-events-none absolute inset-0 font-mono text-cyan-300/60">
