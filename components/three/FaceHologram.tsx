@@ -13,8 +13,8 @@ import { useReducedMotion } from 'framer-motion'
  * glitchy dot blob.
  */
 
-// Face region of /images/rashed-avatar.png in texture UV (v: 0 bottom … 1 top, flipped).
-const CROP = new THREE.Vector4(0.26, 0.5, 0.74, 0.92)
+// Face region of /images/face.jpg (square headshot) in texture UV (v: 0 bottom … 1 top, flipped).
+const CROP = new THREE.Vector4(0.23, 0.36, 0.77, 0.98)
 
 const vertexShader = /* glsl */ `
     uniform sampler2D uTex;
@@ -62,7 +62,7 @@ const fragmentShader = /* glsl */ `
 `
 
 function Cloud({ reduced }: { reduced: boolean }) {
-    const tex = useTexture('/images/rashed-avatar.png')
+    const tex = useTexture('/images/face.jpg')
     const group = useRef<THREE.Group>(null)
     const { pointer } = useThree()
 
@@ -93,7 +93,7 @@ function Cloud({ reduced }: { reduced: boolean }) {
     return (
         <group ref={group}>
             <points>
-                <planeGeometry args={[2.7, 3.6, 240, 320]} />
+                <planeGeometry args={[3, 3.3, 260, 286]} />
                 <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} transparent depthWrite={false} blending={THREE.NormalBlending} />
             </points>
         </group>
