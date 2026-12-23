@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF, OrbitControls } from '@react-three/drei'
-import { useMemo, useRef, Suspense } from 'react'
+import { useEffect, useMemo, useRef, useState, Suspense } from 'react'
 import * as THREE from 'three'
 import { useReducedMotion } from 'framer-motion'
 
@@ -50,8 +50,19 @@ function Model({ reduced }: { reduced: boolean }) {
 
 export default function FaceMesh3D({ className = '' }: { className?: string }) {
     const reduced = useReducedMotion() ?? false
+    // Drag-to-orbit only on precise pointers (desktop). On touch, leave it off so a
+    // one-finger swipe scrolls the page instead of getting trapped rotating the head.
+    const [fine, setFine] = useState(false)
+    useEffect(() => {
+        const mq = window.matchMedia('(pointer: fine)')
+        const apply = () => setFine(mq.matches)
+        apply()
+        mq.addEventListener('change', apply)
+        return () => mq.removeEventListener('change', apply)
+    }, [])
+
     return (
-        <div className={className}>
+        <div className={className} style={{ touchAction: 'pan-y' }}>
             <Canvas camera={{ position: [0, 0, 5.4], fov: 38 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
                 <ambientLight intensity={0.35} />
                 {/* cool key + strong purple/blue rim for the holographic glow */}
@@ -62,7 +73,7 @@ export default function FaceMesh3D({ className = '' }: { className?: string }) {
                 <Suspense fallback={null}>
                     <Model reduced={reduced} />
                 </Suspense>
-                <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} minPolarAngle={Math.PI / 3} maxPolarAngle={(2 * Math.PI) / 3} rotateSpeed={0.6} />
+                <OrbitControls enabled={fine} enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} minPolarAngle={Math.PI / 3} maxPolarAngle={(2 * Math.PI) / 3} rotateSpeed={0.6} />
             </Canvas>
         </div>
     )
