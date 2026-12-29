@@ -67,7 +67,7 @@ export default function ScrollThread() {
     if (reduced) return null
     return (
         <div className="fixed inset-0 z-[1] pointer-events-none hidden md:block" aria-hidden>
-            <Canvas camera={{ position: [0, 0, 6.5], fov: 45 }} gl={{ alpha: true, antialias: true }} dpr={[1, 1.5]}>
+            <Canvas camera={{ position: [0, 0, 6.5], fov: 45 }} gl={{ alpha: true, antialias: true }} dpr={[1, 1.5]} style={{ pointerEvents: 'none' }}>
                 <Thread />
             </Canvas>
         </div>
