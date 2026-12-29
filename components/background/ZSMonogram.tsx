@@ -21,8 +21,14 @@ export function ZSPreloader() {
         if (typeof window === 'undefined') return
         if (sessionStorage.getItem('zs_preloaded') === '1') return
         setShow(true)
-        sessionStorage.setItem('zs_preloaded', '1')
-        const id = setTimeout(() => setShow(false), 1600)
+        // Mark as preloaded only once the timer actually dismisses it. Setting the flag
+        // up-front strands the dismiss timer under React Strict Mode (dev double-invoke):
+        // the cleanup clears the first timer, and the second run early-returns on the flag
+        // before scheduling a replacement — leaving the overlay stuck on screen.
+        const id = setTimeout(() => {
+            setShow(false)
+            sessionStorage.setItem('zs_preloaded', '1')
+        }, 1600)
         return () => clearTimeout(id)
     }, [reduce])
 
@@ -33,7 +39,7 @@ export function ZSPreloader() {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.5, ease: 'easeInOut' }}
-                    className="fixed inset-0 z-[200] flex items-center justify-center bg-[#020202]"
+                    className="pointer-events-none fixed inset-0 z-[200] flex items-center justify-center bg-[#020202]"
                 >
                     <motion.div
                         initial={{ scale: 0.9, opacity: 0 }}
